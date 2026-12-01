@@ -50,3 +50,6 @@ Never commit real statements, transaction exports, databases, account identifier
 - [Security](docs/SECURITY.md)
 - [Distribution](docs/DISTRIBUTION.md)
 - [Contributing](CONTRIBUTING.md)
+
+
+Platform discovery copies are generated from the canonical skill. Run `python3 scripts/sync_skills.py` after editing the source; CI verifies parity.
