@@ -88,6 +88,19 @@ def test_occurrence_index_matches_only_corresponding_prior_occurrences(tmp_path)
     assert db.execute("SELECT COUNT(*) FROM transactions").fetchone()[0] == 2
 
 
+def test_occurrence_index_matches_only_corresponding_prior_occurrences(tmp_path):
+    db = database(tmp_path)
+    account = create_account(db, "Synthetic Main")
+    one = write_csv(tmp_path, "one.csv", "date,description,amount\\n2026-01-01,Tea,-20\\n")
+    two = write_csv(tmp_path, "two.csv", "date,description,amount,memo\\n"
+        "2026-01-01,Tea,-20,first\\n2026-01-01,Tea,-20,second\\n")
+    assert import_csv(one, db, account)["inserted"] == 1
+    result = import_csv(two, db, account)
+    assert result["duplicate_candidates"] == 1
+    assert result["inserted"] == 1
+    assert db.execute("SELECT COUNT(*) FROM transactions").fetchone()[0] == 2
+
+
 def test_exact_raw_description_and_source_row_number_preserved(tmp_path):
     db = database(tmp_path)
     account = create_account(db, "Synthetic Main")
