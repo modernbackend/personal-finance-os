@@ -1,32 +1,28 @@
 # Transaction classification
 
-## Classification workflow
-
-1. Preserve and inspect the original narration.
-2. Determine amount, currency, direction, and transaction status.
+## Workflow
+1. Preserve and inspect original narration.
+2. Determine amount, currency, direction, and status.
 3. Identify payment rail separately from economic purpose.
-4. Check for known owned accounts, merchants, loans, cards, or recurring rules.
-5. Assign transaction type.
-6. Assign category/subcategory only when supported.
-7. Record evidence, confidence, and review reason.
-8. Ask the user when ambiguity materially changes the financial result.
+4. Check known owned accounts, merchants, loans, cards, or recurring rules.
+5. Assign transaction type and category only when supported.
+6. Record evidence, confidence, and review reason.
+7. Ask the user when ambiguity materially changes the financial result.
 
 ## Confidence states
-
 - confirmed: clear source evidence or user confirmation
 - probable: strong but not conclusive evidence
 - needs_review: ambiguous or conflicting evidence
 - unclassified: insufficient evidence
 
-Never upgrade a probable classification to confirmed merely to make reports appear complete.
+Never upgrade probable to confirmed merely to make reports appear complete.
 
-## Transaction types and treatment
-
+## Transaction types
 | Type | Treatment |
 |---|---|
 | income | Verified external income |
 | expense | Consumption expense |
-| internal_transfer | Movement between user's own accounts; eliminate in consolidated reports |
+| internal_transfer | Movement between owned accounts; eliminate in consolidated reports |
 | loan_principal | Liability reduction; not consumption |
 | loan_interest | Financing cost; expense |
 | investment_purchase | Asset allocation; not consumption |
@@ -35,39 +31,9 @@ Never upgrade a probable classification to confirmed merely to make reports appe
 | credit_card_settlement | Card liability settlement; not a second expense |
 | cash_withdrawal | Bank-to-cash movement; classify cash use separately when known |
 | fee | Bank/payment/service charge |
-| tax | Tax payment; report separately or under an explicit policy |
+| tax | Tax payment; report separately or under explicit policy |
 | adjustment | Documented correction |
 | unknown | Insufficient evidence |
 
-## Suggested categories
-
-### Income
-Salary; business income; freelance/professional income; interest; dividends; rental income; reimbursements; other verified income.
-
-### Household
-Groceries; dining; utilities; internet/mobile; household supplies; rent; maintenance; domestic services.
-
-### Transport
-Fuel; public transport; taxi/rideshare; vehicle maintenance; parking; tolls.
-
-### Family and personal
-Childcare/education; medical/pharmacy; clothing/personal care; entertainment; gifts/donations; travel/accommodation.
-
-### Financial obligations
-Loan interest; bank fees; credit-card fees/interest; insurance; taxes.
-
-### Assets and liabilities
-Loan principal; investment contributions; investment withdrawals; internal transfers; credit-card settlement.
-
-## Common classification traps
-
-- UPI is a payment method, not a category.
-- ATM cash withdrawal is not automatically an expense.
-- Transfers between the user's own accounts are not spending.
-- Credit-card bill payment is not a second expense when card purchases are already captured.
-- An EMI is not entirely interest or entirely principal.
-- FD creation is an asset movement, not consumption.
-- Mutual fund or stock purchase is an investment allocation, not consumption.
-- Refunds should be linked to the original expense when reliable; otherwise show separately.
-- Payment aggregators and UPI handles may identify an intermediary, not the final merchant.
-- Salary advances, reimbursements, borrowed money, and asset sales must not be silently classified as salary.
+## Common traps
+UPI is a payment method, not a category. ATM withdrawal is not automatically an expense. Own-account transfers are not spending. Card bill payment is not a second expense if purchases are captured. EMI is not entirely interest or principal. FD creation and investment purchases are asset movements, not consumption. Refunds should be linked to the original expense when reliable. Payment aggregators may identify an intermediary rather than final merchant. Borrowed money, reimbursements, and asset sales are not silently classified as salary.

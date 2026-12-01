@@ -1,11 +1,15 @@
 # Contributing
 
-1. Open an issue describing the problem or proposed change.
-2. Keep calculations deterministic and covered by tests.
-3. Store money as integer minor units; do not use float arithmetic for ledger values.
-4. Preserve source provenance and auditability.
-5. Use synthetic fixtures only.
-6. Run `pytest` and `ruff check .` before submitting.
-7. Update documentation and schemas when changing data contracts.
+Edit only the canonical source in `.agents/skills/personal-finance-cfo/`. Then run:
 
-Never submit personal financial records, even as examples.
+```bash
+python3 scripts/sync_skills.py
+python3 scripts/validate_skill.py
+python3 -m pytest tests/test_skill_distribution.py -q
+```
+
+Never hand-edit generated copies under `.claude/skills/` or `.github/skills/`.
+
+Use synthetic data only. Never commit bank statements, transaction exports, databases, account identifiers, credentials, or private reports. Do not add real names, account numbers, UTRs, phone numbers, or addresses to examples. New integrations must be opt-in and read-only by default.
+
+Pull requests should explain purpose, compatibility impact, test evidence, and security implications. Do not claim a platform is supported unless discovery and invocation have been verified on a current version.

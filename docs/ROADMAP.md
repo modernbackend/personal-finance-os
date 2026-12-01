@@ -1,43 +1,56 @@
 # Roadmap
 
+PFOS prioritizes a dependable daily expense-management loop before advanced CFO analytics. The AI skill is a user interface to the finance system, never its source of truth.
+
 ## v0.1 — Portable CFO skill
 - [x] Local-first architecture and privacy principles
 - [x] General PFOS agent skill
 - [x] Dedicated Personal Finance CFO skill
-- [x] Financial integrity and metric definitions
-- [x] Transaction taxonomy and classification policy
-- [x] Transfer, card, and loan reconciliation guidance
-- [x] Monthly CFO reporting specification
+- [x] Financial integrity, classification, reconciliation, and reporting policies
 - [x] Cross-LLM installation guidance
 - [ ] Validate discovery and behaviour on each supported agent/version
 
-## v0.2 — Deterministic ledger
-- [ ] SQLite schema and versioned migrations
-- [ ] Account and transaction CRUD with audit history
-- [ ] CSV import preview, validation, and rejected-row report
-- [ ] Idempotent imports and duplicate review queue
-- [ ] Exact-money calculations and unit tests
-- [ ] CLI commands and documentation
+## v0.2 — Local expense manager foundation
+- [x] SQLite schema for accounts, transactions, imports, categories, budgets, and audit events
+- [x] Version marker for database schema
+- [x] Exact money helper and explicit debit/credit direction
+- [x] Account creation and transaction insertion primitives
+- [x] CSV validation, preview function, deduplication, and rejected-row retention
+- [x] JSON-output CLI foundation
+- [x] Synthetic unit tests for money, ledger, and CSV import
+- [ ] Run tests and lint in GitHub Actions
+- [ ] Add interactive import preview/approval and transaction review commands
+- [ ] Add manual transaction entry/edit with immutable audit history
+- [ ] Add merchant aliases, editable rules, splits, tags, and notes
+- [ ] Add bank-specific CSV adapters, starting with Indian bank statement formats
+- [ ] Add PhonePe/UPI and cash/wallet account workflows
 
-## v0.3 — Reconciliation and budgets
+## v0.3 — Everyday money management
+- [ ] Monthly/category budgets, rollovers, and utilization
+- [ ] Recurring payment detection and bill calendar
 - [ ] Internal transfer matching and unmatched queue
-- [ ] Credit-card purchase/payment reconciliation
-- [ ] Refund linking
-- [ ] Statement opening/closing balance checks
-- [ ] Monthly/category budgets and utilization
-- [ ] Recurring payment detection
+- [ ] Credit-card accounts, statement cycles, due dates, and payment reconciliation
+- [ ] Refund linking and charge/fee tracking
+- [ ] Opening/closing balance reconciliation
+- [ ] Household/shared expense allocation and settlement tracking
+- [ ] Optional local dashboard/API for daily capture and review
 
 ## v0.4 — Household balance sheet
-- [ ] Evidence-based EMI principal/interest split
-- [ ] Loan schedules and outstanding principal
-- [ ] Investment transactions and valuation snapshots
-- [ ] Net worth snapshots
-- [ ] Multi-currency reporting policy
+- [ ] Evidence-based EMI principal/interest split and loan schedules
+- [ ] Liability balances, rates, fees, and outstanding principal
+- [ ] Investment transactions, holdings, valuation snapshots, and XIRR
+- [ ] Net-worth snapshots and goals/sinking funds
+- [ ] Multi-currency balances and exchange-rate provenance
 
-## v0.5 — CFO intelligence and user experience
-- [ ] Monthly CFO audit report
-- [ ] Spending pattern and anomaly analysis
-- [ ] Assumption-based cash-flow forecasting
-- [ ] Optional local UI/API
-- [ ] Backup, restore, and encryption guidance
+## v0.5 — CFO intelligence and integrations
+- [ ] Monthly CFO audit report and cash-flow forecast
+- [ ] Spending patterns, anomaly analysis, and scenario planning
+- [ ] Read-only JSON tool interface and MCP server
+- [ ] Optional local LLM integration; no raw financial data sent externally by default
+- [ ] Backup, restore, encryption-at-rest, and recovery drills
+- [ ] Indian tax planning support: 80C/80D, TDS, advance tax, and capital gains (with explicit limitations)
 - [ ] Compatibility tests for ChatGPT/Codex, Claude, Gemini, Cursor, and other Agent Skills consumers
+
+## Release acceptance principles
+
+A feature is not complete because its specification exists. It is complete only when code, tests, documentation, and security implications are reviewed. Imports must be repeatable without duplicate transactions; rejected rows must remain inspectable; calculations must be deterministic; and every material correction must be auditable.
