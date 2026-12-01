@@ -1,0 +1,17 @@
+*.db
+*.sqlite
+*.sqlite3
+data/
+imports/private/
+exports/
+.env
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+.DS_Store
