@@ -1,0 +1,25 @@
+name: Publish Agent Skill
+on:
+  push:
+    tags: ["skill-v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: python scripts/validate_skill.py
+      - run: python -m pytest tests/test_skill_distribution.py -q
+      - name: Build versioned ZIP
+        run: |
+          VERSION="${GITHUB_REF_NAME#skill-v}"
+          python scripts/package_skill.py --version "$VERSION"
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="${GITHUB_REF_NAME#skill-v}"
+          gh release create "$GITHUB_REF_NAME" "dist/personal-finance-cfo-$VERSION.zip" "dist/personal-finance-cfo-$VERSION.zip.sha256" --generate-notes
