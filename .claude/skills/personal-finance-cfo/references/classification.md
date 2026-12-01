@@ -7,7 +7,7 @@
 4. Check known owned accounts, merchants, loans, cards, or recurring rules.
 5. Assign transaction type and category only when supported.
 6. Record evidence, confidence, and review reason.
-7. Ask the user when ambiguity materially changes the result.
+7. Ask the user when ambiguity materially changes the financial result.
 
 ## Confidence states
 - confirmed: clear source evidence or user confirmation
