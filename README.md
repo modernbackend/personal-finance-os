@@ -4,7 +4,7 @@ A local-first personal finance manager with an AI CFO layer. PFOS is designed to
 
 ## Portable Personal Finance CFO skill
 
-The canonical Agent Skill lives at `.agents/skills/personal-finance-cfo/`. Generated discovery copies are provided for Claude Code (`.claude/skills/`) and GitHub Copilot (`.github/skills/`). Install globally or into another project with:
+The single maintained Agent Skill lives at `.agents/skills/personal-finance-cfo/`. Generated discovery copies are provided for Claude Code (`.claude/skills/`) and GitHub Copilot (`.github/skills/`). Install globally or into another project with:
 
 ```bash
 python3 scripts/install_skill.py --agent all --scope user

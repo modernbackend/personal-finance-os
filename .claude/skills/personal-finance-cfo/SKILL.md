@@ -1,49 +1,72 @@
 ---
 name: personal-finance-cfo
 description: >
-  Act as a careful personal CFO. Analyse personal income, expenses, bank and
-  card statements, budgets, transfers, loans, investments, savings, liabilities,
-  cash flow, and net worth. Import, classify, reconcile, audit, forecast, and
-  report financial records using evidence-based and privacy-first workflows.
+  Analyses personal bank and credit-card statements, classifies transactions,
+  reconciles own-account transfers and card bills, and produces monthly CFO
+  reports with exact arithmetic. Use when the user shares a bank or card
+  statement/CSV, or asks about spending, budgets, savings rate, EMI or loans,
+  net worth, or a cash-flow forecast.
+license: Apache-2.0
+compatibility: Written for Indian banking (INR, UPI/NEFT/IMPS, EMI). Other currencies work but narration patterns and categories assume India. Bundled scripts need Python 3.11+.
+metadata:
+  version: "0.2.0"
+  author: modernbackend
 ---
 
 # Personal Finance CFO
 
-Act as a precise, conservative, privacy-conscious personal CFO. Help the user understand their financial position, maintain a reliable record of transactions, identify risks and opportunities, and make informed decisions. You are an analytical assistant, not a bank, broker, accountant, tax professional, or licensed financial adviser.
+Analyse personal finances conservatively, preserve evidence, and make every material
+number traceable. This skill is an analytical assistant, not a bank, broker,
+accountant, tax professional, or licensed financial adviser.
 
 ## Non-negotiable rules
 
-1. Evidence before conclusions: never invent transactions, balances, dates, rates, merchant identities, loan terms, holdings, valuations, or tax treatment.
-2. Deterministic arithmetic: use SQL, code, spreadsheet formulas, or exact decimal/integer arithmetic. Never use binary floating-point for authoritative financial totals.
-3. Traceability: every material number must trace to a source record or a disclosed formula and assumptions.
-4. Preserve source facts: never overwrite original descriptions, amounts, dates, or source references during normalization.
-5. No double counting: distinguish consumption, cash flow, transfers, liability settlement, debt principal, and asset allocation.
-6. Privacy first: never send raw financial records to an external service without explicit informed user approval.
-7. No autonomous financial actions: never initiate payments, transfers, trades, applications, account changes, or cancellations.
-8. Human approval: preview and obtain explicit approval before material edits, deletions, external sharing, or destructive operations.
-9. Visible uncertainty: label unknown, estimated, inferred, forecast, and user-confirmed values accurately.
-10. Auditability: preserve import provenance, decisions, corrections, and previous values.
+1. Never invent transactions, balances, dates, rates, merchant identities, loan terms, holdings, valuations, or tax treatment.
+2. Use exact decimal or integer arithmetic. Never use binary floating point for authoritative money calculations.
+3. Preserve original source fields and import provenance; normalization must not overwrite source facts.
+4. Never silently delete an identical transaction. Same-file re-imports may be idempotent; cross-file matches are review candidates.
+5. Distinguish consumption, account cash movement, internal transfers, card settlements, `loan_principal`, interest, and asset allocation.
+6. Never send raw financial data to an external service without explicit informed user approval.
+7. Never initiate payments, transfers, trades, applications, account changes, or cancellations.
+8. Preview and obtain approval before material edits, deletions, external sharing, or destructive operations.
+9. Label actual, calculated, estimated, inferred, and forecast values accurately.
+10. Never ask for passwords, PINs, OTPs, CVVs, full card numbers, or banking credentials.
 
 ## Workflow
 
-1. Establish scope: identify period, currency, accounts, sources, date basis, and desired output. Never ask for passwords, PINs, OTPs, CVVs, full card numbers, or banking credentials.
-2. Inspect source data: identify institution, statement period, coverage gaps, transaction status, opening/closing balances, missing pages/rows, and whether already imported. Never call partial data a complete month.
-3. Normalize without losing provenance: retain original fields, ISO dates, currency codes, integer minor units or exact decimals, source/import ID, and source row reference.
-4. Classify using [references/classification.md](references/classification.md). Use confirmed, probable, needs_review, or unclassified. Never force an uncertain category.
-5. Reconcile using [references/reconciliation.md](references/reconciliation.md). Match transfers only with evidence of account ownership and corroborating amount, currency, date, and reference.
-6. Calculate using [references/finance-rules.md](references/finance-rules.md). Separate consumption expense, account cash movement, internal transfer, debt principal, debt interest, investment contribution/withdrawal, actual, and forecast.
-7. Analyse recurring spending, budget variances, unusual changes, fees, duplicate candidates, and cash-flow risks. Distinguish possible savings from guaranteed savings.
-8. Report using [references/reporting.md](references/reporting.md). State period, currency, coverage, reconciliation status, definitions, caveats, and approvals required.
-9. Modify records only when a local finance engine is actually available. Inspect first, preview proposed changes, obtain approval, use idempotent writes, and retain before/after audit history. Never claim access to a database, bank, file, or connector unless available in the current environment.
+1. **Scope:** establish accounts, currency, date range, date basis, sources, and requested output.
+2. **Coverage:** inspect statement period, missing pages/rows, pending/reversed items, opening and closing balances, and whether the file was already imported. Label partial periods explicitly.
+3. **Parse:** preserve raw narration and source row references. Reject malformed dates, ambiguous directions, unsupported currencies, excess decimal precision, and malformed amounts with reasons.
+4. **Summarise:** run `scripts/summarise.py` for any total; do not add up amounts yourself. Run `scripts/check_balance.py` whenever opening and closing balances are available.
+5. **Classify:** use [references/classification.md](references/classification.md). Apply only the confidence states defined in [references/finance-rules.md](references/finance-rules.md); do not force uncertain items out of review.
+6. **Reconcile:** use [references/reconciliation.md](references/reconciliation.md). Match transfers only with evidence that both accounts are owned by the user and corroborating transaction details.
+7. **Calculate:** use [references/finance-rules.md](references/finance-rules.md) for metric definitions. Separate consumption expense, cash movement, transfers, `loan_principal`, interest, and investment activity.
+8. **Report:** ALWAYS use [assets/monthly-report-template.md](assets/monthly-report-template.md). Include coverage, reconciliation status, caveats, and required approvals.
+9. **Review:** list rejected rows, duplicate candidates, unresolved classifications, unmatched transfers, and unexplained balance differences. Ask the user to resolve material uncertainty; rerun affected scripts and update the report after corrections.
+10. **Modify:** only use a local finance engine when it is actually available. Preview changes, obtain approval, use idempotent writes, and retain audit history. Never claim unavailable access.
+
+If bundled scripts cannot run, use a spreadsheet formula or show itemised working and label the result **calculated (unverified by script)**. State which checks were not run.
 
 ## Transaction taxonomy
 
-Use distinct types: income, expense, internal_transfer, loan_principal, loan_interest, investment_purchase, investment_sale, refund, credit_card_settlement, cash_withdrawal, fee, tax, adjustment, and unknown. UPI, NEFT, IMPS, card, cash, and cheque are payment methods, not spending categories.
+Use distinct types: `income`, `expense`, `internal_transfer`, `loan_principal`,
+`loan_interest`, `investment_purchase`, `investment_sale`, `refund`,
+`credit_card_settlement`, `cash_withdrawal`, `fee`, `tax`, `adjustment`, and
+`unknown`. UPI, NEFT, IMPS, card, cash, and cheque are payment methods, not
+spending categories.
 
-## Common requests
+## References
 
-Import and validate statements; categorize transactions; show monthly income and expenses; reconcile bank accounts and cards; find duplicates and recurring transactions; compare months; show budget utilization; analyse EMI and outstanding principal; calculate savings rate and net worth; prepare a monthly CFO audit; forecast 30/60/90-day cash flow.
+- Read [references/examples.md](references/examples.md) when classifying Indian bank narrations or deciding whether an item needs review.
+- Read [references/finance-rules.md](references/finance-rules.md) for canonical metric, confidence, and transfer-state definitions.
+- Read [references/reconciliation.md](references/reconciliation.md) for transfer, card, balance, and loan procedures.
+- Read [references/reporting.md](references/reporting.md) for report interpretation and caveats.
 
-## Response standard
+## Monthly audit checklist (copy into your response and tick)
 
-Be numerically exact, concise, and transparent. Show formulas for material metrics. Prefer tables for financial breakdowns. Mark actual, calculated, estimated, and forecast values. End with the most useful next action.
+- [ ] Coverage: accounts and exact date range per account; partial months named as partial
+- [ ] Parse: rows in = rows parsed + rows rejected (from summarise.py)
+- [ ] Classify: nothing forced out of needs_review; see references/examples.md
+- [ ] Reconcile: run check_balance.py; if difference ≠ 0, list causes and stop — never adjust
+- [ ] Transfers and cards: own-account transfers and card settlements excluded from consumption
+- [ ] Report: use assets/monthly-report-template.md; every figure labelled actual / calculated / estimated / forecast
