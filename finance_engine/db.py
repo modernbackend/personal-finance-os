@@ -20,8 +20,7 @@ CREATE TABLE IF NOT EXISTS import_batches (
  source_name TEXT NOT NULL, file_sha256 TEXT,
  imported_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
  row_count INTEGER NOT NULL DEFAULT 0, inserted_count INTEGER NOT NULL DEFAULT 0,
- duplicate_count INTEGER NOT NULL DEFAULT 0, rejected_count INTEGER NOT NULL DEFAULT 0,
- already_imported_count INTEGER NOT NULL DEFAULT 0
+ duplicate_count INTEGER NOT NULL DEFAULT 0, rejected_count INTEGER NOT NULL DEFAULT 0
 );
 CREATE TABLE IF NOT EXISTS audit_events (
  id INTEGER PRIMARY KEY, entity_type TEXT NOT NULL, entity_id INTEGER NOT NULL,
@@ -93,7 +92,6 @@ def initialize(database: str | Path) -> None:
             if before != after:
                 raise RuntimeError(f"Migration row-count mismatch: before={before}, after={after}")
             db.execute("DROP TABLE transactions_v1_backup")
-            db.execute("ALTER TABLE import_batches ADD COLUMN already_imported_count INTEGER NOT NULL DEFAULT 0")
         db.execute("""CREATE TABLE IF NOT EXISTS duplicate_candidates (
           id INTEGER PRIMARY KEY, import_batch_id INTEGER NOT NULL REFERENCES import_batches(id),
           account_id INTEGER NOT NULL REFERENCES accounts(id), source_row_number INTEGER NOT NULL,
