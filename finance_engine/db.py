@@ -103,5 +103,4 @@ def initialize(database: str | Path) -> None:
         db.execute("CREATE INDEX IF NOT EXISTS idx_transactions_date ON transactions(transaction_date)")
         db.execute("CREATE INDEX IF NOT EXISTS idx_transactions_account_date ON transactions(account_id,transaction_date)")
         db.execute("CREATE INDEX IF NOT EXISTS idx_transactions_category ON transactions(category_id,transaction_date)")
-        db.execute("CREATE UNIQUE INDEX IF NOT EXISTS idx_import_batch_file ON import_batches(account_id,file_sha256) WHERE file_sha256 IS NOT NULL")
         db.execute("PRAGMA user_version = 2")

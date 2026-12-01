@@ -148,6 +148,8 @@ def test_v1_database_migrates_without_losing_transaction(tmp_path):
     CREATE TABLE import_batches(id INTEGER PRIMARY KEY,account_id INTEGER NOT NULL,source_name TEXT NOT NULL,
       file_sha256 TEXT,imported_at TEXT,row_count INTEGER NOT NULL DEFAULT 0,inserted_count INTEGER NOT NULL DEFAULT 0,
       duplicate_count INTEGER NOT NULL DEFAULT 0,rejected_count INTEGER NOT NULL DEFAULT 0);
+    INSERT INTO import_batches(id,account_id,source_name,file_sha256,row_count)
+      VALUES(1,1,'old-a.csv','same-sha',1),(2,1,'old-b.csv','same-sha',1);
     CREATE TABLE categories(id INTEGER PRIMARY KEY,name TEXT UNIQUE,category_type TEXT);
     CREATE TABLE transactions(id INTEGER PRIMARY KEY,account_id INTEGER NOT NULL,import_batch_id INTEGER,
       transaction_date TEXT NOT NULL,posted_date TEXT,description TEXT NOT NULL,original_description TEXT NOT NULL,
