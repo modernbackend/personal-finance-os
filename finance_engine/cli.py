@@ -32,6 +32,8 @@ def main() -> None:
     imp.add_argument("file")
     imp.add_argument("--account-id", type=int, required=True)
     imp.add_argument("--currency", default="INR")
+    imp.add_argument("--sign-convention", choices=["credit-positive"],
+                     help="Explicitly interpret unsigned positive amounts as credits")
     tx = sub.add_parser("transactions", help="List recent transactions")
     tx.add_argument("--limit", type=int, default=100)
     args = parser.parse_args()
@@ -47,7 +49,7 @@ def main() -> None:
             elif args.command == "account":
                 result = list_accounts(db)
             elif args.command == "import-csv":
-                result = import_csv(args.file, db, args.account_id, args.currency)
+                result = import_csv(args.file, db, args.account_id, args.currency, args.sign_convention)
             else:
                 result = list_transactions(db, args.limit)
     print(json.dumps(result, indent=2, default=str))
