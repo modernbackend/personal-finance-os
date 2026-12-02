@@ -53,6 +53,12 @@ For Teams or Enterprise, an administrator can import the GitHub repository as a 
 
 For an individual local smoke test, copy the repository root to `~/.cursor/plugins/local/personal-finance-cfo`, restart Cursor or run **Developer: Reload Window**, then confirm the skill under **Customize → Plugins**. Manage or uninstall it from Customize. Do not symlink a repository from elsewhere: Cursor only loads local-plugin symlinks whose resolved target remains inside the local plugins directory.
 
+## Schema choice notes
+
+- **Claude Code:** ECC's example uses `strict: false`, but the current Claude Code marketplace rules make that incompatible with declaring component paths in the marketplace entry. This implementation follows the official strict-mode rules: no `strict: false`, and no `skills` field in the marketplace entry. Skill paths live only in `.claude-plugin/plugin.json`.
+- **Codex:** current OpenAI docs prefer the portable root `plugin.json`; `.codex-plugin/plugin.json` remains a supported compatibility fallback. This repository uses the requested compatibility manifest and its `interface` block, matching the ECC/rea style. A migration to the portable root manifest is deliberately not included.
+- **Cursor:** current Cursor docs distinguish portable Agent Plugins (root `plugin.json`) from Grok Build plugins (`.cursor-plugin/plugin.json`). This repository uses the Grok Build plugin format so it can pair with `.cursor-plugin/marketplace.json`; the skill is placed in a generated in-plugin mirror rather than referenced outside the plugin root.
+
 ## GitHub Copilot and other hosts
 
 Use the existing installer:
