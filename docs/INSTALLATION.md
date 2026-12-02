@@ -13,7 +13,7 @@ Update: `/plugin marketplace update modernbackend`
 
 Uninstall: `/plugin uninstall personal-finance-cfo@modernbackend`
 
-Status: manifest and commands documented by official Claude Code docs; live installation has not been run from this repository (2026-12-02).
+Status: runtime unverified; official Claude Code documentation reviewed 2026-12-02. The CLI schema-validation check passes in CI, but no interactive installation was performed.
 
 The plugin cache scans the explicitly declared `./.agents/skills/` path plus the plugin-root default `skills/` directory; it does not recursively scan `.claude/skills/` or `.github/skills/`. Those mirrors are not plugin components. If you open this repository itself as your Claude Code workspace, its project-level `.claude/skills/` may be discovered independently of the installed plugin; perform the one-copy smoke test from a neutral working directory to isolate plugin discovery.
 
@@ -31,7 +31,7 @@ Update: `codex plugin marketplace upgrade modernbackend`
 
 Remove: `codex plugin marketplace remove modernbackend`
 
-The official Codex guide documents marketplace add/upgrade/remove and the `/plugins` browser. It does not document a standalone CLI install subcommand. Live host installation remains untested (2026-12-02).
+The official Codex guide documents marketplace add/upgrade/remove and the `/plugins` browser. It does not document a standalone CLI install subcommand. Runtime remains unverified; documentation reviewed 2026-12-02.
 
 ## Cursor
 
@@ -75,10 +75,10 @@ Edit only `.agents/skills/personal-finance-cfo/`. Run `python3 scripts/sync_skil
 
 | Host | Format/documentation | Live install |
 |---|---|---|
-| Claude Code | Official plugin docs checked 2026-12-02 | Not tested |
-| Codex | Official plugin docs checked 2026-12-02 | Not tested |
-| Cursor | Official plugin/skills docs checked 2026-12-02 | Not tested |
-| GitHub Copilot | Existing manual Agent Skill path | Not tested |
+| Claude Code | Official plugin docs reviewed 2026-12-02 | Unverified — no live install |
+| Codex | Official plugin docs reviewed 2026-12-02 | Unverified — no live install |
+| Cursor | Official plugin/skills docs reviewed 2026-12-02 | Unverified — no live install |
+| GitHub Copilot | Existing manual Agent Skill path | Unverified — no live install |
 
 No host is described as runtime-verified without a real installation.
 

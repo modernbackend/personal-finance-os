@@ -16,7 +16,7 @@ The synchronizer generates:
 
 All mirrors include `agents/openai.yaml` and are checked for exact parity. The Claude plugin declares only `./.agents/skills/`; its plugin cache does not scan the generated `.claude/skills/` or `.github/skills/` folders as plugin components. Do not install the native Claude plugin and manual Claude copy together.
 
-## Claude Code — docs verified, runtime untested (2026-12-02)
+## Claude Code — runtime unverified (official docs reviewed 2026-12-02)
 
 ```text
 /plugin marketplace add https://github.com/modernbackend/personal-finance-os
@@ -31,7 +31,7 @@ The native path installs the skill. If you choose it, stop there. Do not also ru
 
 The plugin manifest declares `skills: ["./.agents/skills/"]`. The marketplace entry intentionally omits `skills` and `strict: false`, following the current strict marketplace rules. The generated `.claude/skills/` and `.github/skills/` folders are not declared plugin components. The plugin cache scans the explicitly declared `./.agents/skills/` path plus the plugin-root default `skills/` directory; it does not recursively scan `.claude/skills/` or `.github/skills/`. Those mirrors are not plugin components. If you open this repository itself as your Claude Code workspace, its project-level `.claude/skills/` may be discovered independently of the installed plugin; perform the one-copy smoke test from a neutral working directory to isolate plugin discovery.
 
-## OpenAI Codex — docs verified, runtime untested (2026-12-02)
+## OpenAI Codex — runtime unverified (official docs reviewed 2026-12-02)
 
 The repo includes `.codex-plugin/plugin.json` and `.agents/plugins/marketplace.json`. Add the Git-backed marketplace:
 
@@ -45,7 +45,7 @@ Update: `codex plugin marketplace upgrade modernbackend`
 
 Remove: `codex plugin marketplace remove modernbackend`
 
-## Cursor — format documented, runtime untested (2026-12-02)
+## Cursor — runtime unverified (official docs reviewed 2026-12-02; Cursor docs last updated 2026-11-28)
 
 The repo includes `.cursor-plugin/plugin.json`, `.cursor-plugin/marketplace.json` and a generated skill mirror at `.cursor-plugin/skills/`. Cursor supports the plugin manifest and generated skill directory.
 
