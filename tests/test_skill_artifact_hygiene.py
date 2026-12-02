@@ -11,10 +11,10 @@ MIRRORS = (
 )
 
 
-def run(*args, cwd=ROOT):
+def run(*args):
     return subprocess.run(
         [sys.executable, *map(str, args)],
-        cwd=cwd,
+        cwd=ROOT,
         text=True,
         capture_output=True,
         check=False,
