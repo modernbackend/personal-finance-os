@@ -1,0 +1,39 @@
+name: Finance Engine CI
+on:
+  push:
+    branches: [main, "feat/**"]
+    paths:
+      - "finance_engine/**"
+      - "scripts/**"
+      - "tests/**"
+      - "pyproject.toml"
+      - ".github/workflows/engine-ci.yml"
+  pull_request:
+    paths:
+      - "finance_engine/**"
+      - ".agents/skills/personal-finance-cfo/scripts/**"
+      - "scripts/**"
+      - "tests/**"
+      - "pyproject.toml"
+      - ".github/workflows/engine-ci.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install project and development tools
+        run: python -m pip install -e ".[dev]"
+      - name: Ruff
+        run: ruff check .
+      - name: Run tests
+        run: python -m pytest -q
