@@ -214,7 +214,7 @@ def _validate_component_path(raw: object, root: Path, label: str, errors: list[s
     if not isinstance(raw, str) or not raw.startswith("./"):
         errors.append(f"{label}: component path must start with ./")
         return
-    parts = Path(raw[2:]).parts
+    parts = raw[2:].replace("\\\\", "/").split("/")
     if ".." in parts:
         errors.append(f"{label}: component path must not contain ..")
         return

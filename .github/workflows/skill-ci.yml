@@ -24,6 +24,10 @@ on:
     paths:
       - ".agents/skills/**"
       - ".claude/skills/**"
+      - ".cursor-plugin/**"
+      - ".claude-plugin/**"
+      - ".codex-plugin/**"
+      - ".agents/plugins/**"
       - ".github/skills/**"
       - "evals/**"
       - "scripts/**"

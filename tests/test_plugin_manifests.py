@@ -45,3 +45,32 @@ def test_plugin_manifests_reject_invalid_component_path_tmp_path_fixture(tmp_pat
     errors = []
     validate_plugin_manifests(tmp_path, errors)
     assert any("must not contain .." in error for error in errors), errors
+
+def test_plugin_manifests_reject_invalid_json_tmp_path_fixture(tmp_path: Path):
+    _write_fixture(tmp_path)
+    (tmp_path / ".claude-plugin/plugin.json").write_text("{not-json", encoding="utf-8")
+    errors = []
+    validate_plugin_manifests(tmp_path, errors)
+    assert any("invalid JSON" in error for error in errors), errors
+
+
+def test_plugin_manifests_reject_version_mismatch_tmp_path_fixture(tmp_path: Path):
+    _write_fixture(tmp_path)
+    path = tmp_path / ".codex-plugin/plugin.json"
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    payload["version"] = "9.9.9"
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    errors = []
+    validate_plugin_manifests(tmp_path, errors)
+    assert any("version must match SKILL.md" in error for error in errors), errors
+
+
+def test_plugin_manifests_reject_reserved_plugin_name_tmp_path_fixture(tmp_path: Path):
+    _write_fixture(tmp_path)
+    path = tmp_path / ".claude-plugin/plugin.json"
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    payload["name"] = "claude-personal-finance"
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    errors = []
+    validate_plugin_manifests(tmp_path, errors)
+    assert any("reserved prefix" in error for error in errors), errors
