@@ -15,6 +15,8 @@ Uninstall: `/plugin uninstall personal-finance-cfo@modernbackend`
 
 Status: manifest and commands documented by official Claude Code docs; live installation has not been run from this repository (2026-12-02).
 
+The plugin cache scans the explicitly declared `./.agents/skills/` path plus the plugin-root default `skills/` directory; it does not recursively scan `.claude/skills/` or `.github/skills/`. Those mirrors are not plugin components. If you open this repository itself as your Claude Code workspace, its project-level `.claude/skills/` may be discovered independently of the installed plugin; perform the one-copy smoke test from a neutral working directory to isolate plugin discovery.
+
 ## OpenAI Codex
 
 Add the Git-backed marketplace:

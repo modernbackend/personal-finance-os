@@ -29,7 +29,7 @@ Uninstall: `/plugin uninstall personal-finance-cfo@modernbackend`
 
 The native path installs the skill. If you choose it, stop there. Do not also run `scripts/install_skill.py` for Claude Code, or the skill will load twice.
 
-The plugin manifest declares `skills: ["./.agents/skills/"]`. The marketplace entry intentionally omits `skills` and `strict: false`, following the current strict marketplace rules. The generated `.claude/skills/` and `.github/skills/` folders are not declared plugin components.
+The plugin manifest declares `skills: ["./.agents/skills/"]`. The marketplace entry intentionally omits `skills` and `strict: false`, following the current strict marketplace rules. The generated `.claude/skills/` and `.github/skills/` folders are not declared plugin components. The plugin cache scans the explicitly declared `./.agents/skills/` path plus the plugin-root default `skills/` directory; it does not recursively scan `.claude/skills/` or `.github/skills/`. Those mirrors are not plugin components. If you open this repository itself as your Claude Code workspace, its project-level `.claude/skills/` may be discovered independently of the installed plugin; perform the one-copy smoke test from a neutral working directory to isolate plugin discovery.
 
 ## OpenAI Codex — docs verified, runtime untested (2026-12-02)
 
