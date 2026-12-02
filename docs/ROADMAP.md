@@ -16,7 +16,10 @@ Status labels distinguish repository implementation from externally verified com
 - [x] Canonical skill source with generated Claude Code and GitHub Copilot discovery copies
 - [x] Skill frontmatter/content validator and mirror-parity check
 - [x] Synthetic tests for validator and helper scripts
+- [x] Seven synthetic behavioural evaluation cases, fixture/schema validator, and manual evaluation instructions
+- [x] Bytecode exclusion in synchronization, packaging, and installation, with regression test
 - [x] GitHub Actions skill validation/test workflow
+- [x] Release workflow runs the skill validation and test gates before packaging
 - [ ] Validate discovery and behaviour on each supported agent, editor, account tier, and version (**not verified**)
 
 ## v0.2 — Local expense manager foundation
@@ -24,6 +27,8 @@ Status labels distinguish repository implementation from externally verified com
 - [x] SQLite schema for accounts, transactions, imports, categories, budgets, and audit events
 - [x] Version marker for database schema
 - [x] Exact money helper and explicit debit/credit direction
+- [x] Strict major-unit conversion contract (decimal string or Decimal only; no scientific notation, implicit integer major units, or rounding)
+- [x] Seven-currency conversion/import support documented: INR, USD, EUR, GBP, JPY, KWD, BHD
 - [x] Account creation and transaction insertion primitives
 - [x] CSV validation, preview function, deduplication, and rejected-row retention
 - [x] JSON-output CLI foundation

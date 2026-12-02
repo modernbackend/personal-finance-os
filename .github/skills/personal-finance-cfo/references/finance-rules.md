@@ -33,8 +33,29 @@
 Use integer minor currency units or exact decimal arithmetic; never binary
 floating point for authoritative amounts. Store an ISO 4217 currency code,
 preserve the original source representation, and do not assume every currency
-has two decimal places. Reject unsupported currencies and excess decimal
-precision rather than silently rounding.
+has two decimal places.
+
+The finance-engine major-unit conversion helper accepts decimal strings or
+`Decimal` values only. Reject plain integers (ambiguous major units), floats,
+booleans, scientific notation, negative/non-finite amounts, and values with
+more fractional digits than the currency permits. Never round implicitly.
+Minor-unit storage values are integers.
+
+The finance-engine conversion helper and CSV importer currently support
+exactly seven currencies:
+
+| Currency | Minor-unit digits |
+|---|---:|
+| INR | 2 |
+| USD | 2 |
+| EUR | 2 |
+| GBP | 2 |
+| JPY | 0 |
+| KWD | 3 |
+| BHD | 3 |
+
+This is the implemented support list, not complete ISO 4217 coverage. Reject
+any other currency until its exponent and test coverage are deliberately added.
 
 ## Metric rules
 

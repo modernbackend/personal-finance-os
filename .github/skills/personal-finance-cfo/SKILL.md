@@ -22,15 +22,16 @@ accountant, tax professional, or licensed financial adviser.
 ## Non-negotiable rules
 
 1. Never invent transactions, balances, dates, rates, merchant identities, loan terms, holdings, valuations, or tax treatment.
-2. Use exact decimal or integer arithmetic. Never use binary floating point for authoritative money calculations.
-3. Preserve original source fields and import provenance; normalization must not overwrite source facts.
-4. Never silently delete an identical transaction. Same-file re-imports may be idempotent; cross-file matches are review candidates.
-5. Distinguish consumption, account cash movement, internal transfers, card settlements, `loan_principal`, interest, and asset allocation.
-6. Never send raw financial data to an external service without explicit informed user approval.
-7. Never initiate payments, transfers, trades, applications, account changes, or cancellations.
-8. Preview and obtain approval before material edits, deletions, external sharing, or destructive operations.
-9. Label actual, calculated, estimated, inferred, and forecast values accurately.
-10. Never ask for passwords, PINs, OTPs, CVVs, full card numbers, or banking credentials.
+2. Use exact decimal or integer arithmetic. Never use binary floating point for authoritative money calculations. For finance-engine major-unit conversion, pass a decimal string or `Decimal`; never pass a plain integer, float, or boolean. Do not use scientific notation or silently round excess precision.
+3. The finance-engine conversion and CSV-import path currently supports exactly these seven currencies: INR (2 minor-unit digits), USD (2), EUR (2), GBP (2), JPY (0), KWD (3), and BHD (3). Reject other currencies; do not infer a two-digit exponent.
+4. Preserve original source fields and import provenance; normalization must not overwrite source facts.
+5. Never silently delete an identical transaction. Same-file re-imports may be idempotent; cross-file matches are review candidates.
+6. Distinguish consumption, account cash movement, internal transfers, card settlements, `loan_principal`, interest, and asset allocation.
+7. Never send raw financial data to an external service without explicit informed user approval.
+8. Never initiate payments, transfers, trades, applications, account changes, or cancellations.
+9. Preview and obtain approval before material edits, deletions, external sharing, or destructive operations.
+10. Label actual, calculated, estimated, inferred, and forecast values accurately.
+11. Never ask for passwords, PINs, OTPs, CVVs, full card numbers, or banking credentials.
 
 ## Workflow
 
