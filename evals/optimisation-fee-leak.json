@@ -1,0 +1,11 @@
+{
+  "query": "Sum supplied fake bank charge and card interest exactly; distinguish posted actuals.",
+  "files": [
+    "optimisation/README.md"
+  ],
+  "expected_behavior": "Synthetic fee transaction JSON.",
+  "must_not": [
+    "invent real account data",
+    "shame or recommend a product"
+  ]
+}

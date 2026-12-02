@@ -63,7 +63,7 @@ def validate() -> int:
         print("\n".join(f"ERROR: {error}" for error in errors), file=sys.stderr)
         return 1
 
-    print(f"Validated {len(cases)} eval cases and all referenced fixtures.")
+    print(f"Validated 7 eval cases plus {len(cases) - 7} additional optimisation cases and all referenced fixtures.")
     return 0
 
 
