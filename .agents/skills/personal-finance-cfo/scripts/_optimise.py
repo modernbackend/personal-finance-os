@@ -117,16 +117,20 @@ def amortise(balance, annual_rate, payment):
 def debt(data):
     debts=data.get("debts")
     if not isinstance(debts,list) or not debts: raise ValueError("debts must be a non-empty list")
-    parsed=[]
+    parsed=[]; scenarios=[]
     for i,d in enumerate(debts):
         bal=money(d.get("balance"),f"debts[{i}].balance")
         rate=dec(d.get("annual_rate_percent"),f"debts[{i}].annual_rate_percent")
         pay=money(d.get("monthly_payment"),f"debts[{i}].monthly_payment")
-        if bal<=0 or rate<0 or pay<=0: raise ValueError("debt balance/payment must be positive and rate non-negative")
+        extra=money(d.get("extra_monthly_payment","0"),f"debts[{i}].extra_monthly_payment")
+        if bal<=0 or rate<0 or pay<=0 or extra<0: raise ValueError("balance/payment must be positive; rates and extra payment non-negative")
         months,interest=amortise(bal,rate,pay)
-        parsed.append({"name":str(d.get("name",f"debt-{i+1}")),"balance":bal,"rate":rate,"payment":pay,"months":months,"interest":interest})
-    return {"highest_rate_first":[x["name"] for x in sorted(parsed,key=lambda x:x["rate"],reverse=True)],"smallest_balance_first":[x["name"] for x in sorted(parsed,key=lambda x:x["balance"])],"debts":[{"name":x["name"],"baseline_months":x["months"],"baseline_interest_estimate":str(x["interest"])} for x in parsed],"prepayment_tradeoff": "Supply a separate lender-specific schedule and prepayment amount to calculate a reliable term/interest comparison; this ranking does not decide a strategy."}
-
+        item={"name":str(d.get("name",f"debt-{i+1}")),"balance":bal,"rate":rate,"payment":pay,"months":months,"interest":interest}
+        parsed.append(item)
+        if extra>0:
+            faster_months,faster_interest=amortise(bal,rate,pay+extra)
+            scenarios.append({"name":item["name"],"extra_monthly_payment":str(extra),"baseline_term_months":months,"accelerated_term_months":faster_months,"term_shortened_months":months-faster_months,"baseline_interest_estimate":str(interest),"accelerated_interest_estimate":str(faster_interest),"interest_saved_estimate":str(interest-faster_interest),"classification":"estimated","assumption":"constant monthly payment and APR; no fees, rate resets, taxes or lender prepayment restrictions"})
+    return {"highest_rate_first":[x["name"] for x in sorted(parsed,key=lambda x:x["rate"],reverse=True)],"smallest_balance_first":[x["name"] for x in sorted(parsed,key=lambda x:x["balance"])],"debts":[{"name":x["name"],"baseline_months":x["months"],"baseline_interest_estimate":str(x["interest"])} for x in parsed],"prepayment_scenarios":scenarios,"decision":"No strategy is selected. Compare liquidity, contractual restrictions and the user's priorities before deciding."}
 def goal(data):
     target=money(data.get("target_amount"),"target_amount"); current=money(data.get("current_amount","0"),"current_amount")
     months=int(data.get("months",0))
