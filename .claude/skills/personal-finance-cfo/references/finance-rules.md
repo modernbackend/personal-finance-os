@@ -1,86 +1,50 @@
 # Finance rules and canonical definitions
 
-## Evidence hierarchy
+## Evidence and money
 
-1. Official bank/card statement for posted transactions and balances.
-2. Official lender statement for principal, interest, fees, and outstanding debt.
-3. Official broker/custodian statement for investment transactions and holdings.
-4. User-confirmed records and receipts.
-5. Email or notification evidence, which may be incomplete or duplicated.
-6. Estimates and forecasts, always labelled.
+Prefer posted bank/card statements, lender statements, custodian statements, user-confirmed records, then incomplete notifications. Preserve source rows and provenance. Use integer minor units or exact Decimal; never binary float, silent rounding or guessed FX. India/INR is the default. Existing supported currencies remain INR, USD, EUR, GBP, JPY, KWD and BHD.
 
-## Canonical terminology
+Label every figure actual, calculated, estimated or forecast. Do not mix periods/currencies without disclosed conversion source and date. Internal transfers, card settlements, refunds, principal repayments and investment allocations are not ordinary consumption.
 
-- **Recognized income:** external income accepted under the selected reporting
-  policy and supported by source evidence. Borrowing, internal transfers,
-  asset-sale proceeds, and refunds are not ordinary earned income.
-- **`loan_principal`:** the portion of a loan repayment that reduces the
-  outstanding liability. It is not a consumption expense.
-- **Classification confidence:** use exactly `confirmed`, `probable`,
-  `needs_review`, or `unclassified`. `probable` describes classification
-  confidence only.
-- **Transfer match state:** use exactly `matched`, `candidate`, `unmatched`, or
-  `excluded`. These states describe transfer matching, not classification
-  confidence.
-- **Consumption expense:** the cost of goods or services consumed under an
-  explicit reporting policy.
-- **Cash flow:** movement into or out of defined accounts. Eliminate confirmed
-  transfers between included owned accounts from consolidated cash flow while
-  retaining account-level movements.
+## Canonical health-check formulas
 
-## Money representation
+Use these definitions consistently. Keep exact Decimal intermediates; round only for display and state the display precision.
 
-Use integer minor currency units or exact decimal arithmetic; never binary
-floating point for authoritative amounts. Store an ISO 4217 currency code,
-preserve the original source representation, and do not assume every currency
-has two decimal places.
+1. **Savings rate** = (recognised income − consumption expenditure) / recognised income × 100. Use positive, period-matched recognised income. Exclude confirmed own-account transfers, borrowing and asset-sale proceeds. Zero/missing income means unavailable.
+2. **Emergency-fund months** = eligible liquid assets / essential monthly spending. Liquid assets are accessible cash/savings net of restricted or pledged amounts. Essential monthly spending is a recent representative monthly average or user-confirmed budget; state which. Zero/missing denominator means unavailable.
+3. **Loan-payment share of income** = monthly contractual loan payments / monthly net income × 100. State whether principal and interest are included. Non-positive/missing income means unavailable.
+4. **Fixed-cost ratio** = monthly recurring essential and committed fixed costs / monthly net income × 100. Do not double-count loan payments if already in fixed costs; disclose taxonomy. Non-positive/missing income means unavailable.
+5. **Credit-card interest and fees paid** = sum of posted card-interest entries and posted card-fee entries in the period. Report separately as actuals. Do not infer charges from APR or outstanding balance.
+6. **Net worth** = supported assets at a stated valuation date minus supported liabilities at that date. **Net-worth trend** = current net worth minus previous-period net worth; percentage change is unavailable if previous net worth is zero or negative. Disclose coverage and valuation basis.
 
-The finance-engine major-unit conversion helper accepts decimal strings or
-`Decimal` values only. Reject plain integers (ambiguous major units), floats,
-booleans, scientific notation, negative/non-finite amounts, and values with
-more fractional digits than the currency permits. Never round implicitly.
-Minor-unit storage values are integers.
+Rule-of-thumb benchmarks (for example, a 3–6 month emergency reserve) are editable context, not verdicts.
 
-The finance-engine conversion helper and CSV importer currently support
-exactly seven currencies:
+## Priority for the next unit of money
 
-| Currency | Minor-unit digits |
-|---|---:|
-| INR | 2 |
-| USD | 2 |
-| EUR | 2 |
-| GBP | 2 |
-| JPY | 0 |
-| KWD | 3 |
-| BHD | 3 |
+1. Essentials and minimum contractual payments.
+2. Starter cash buffer.
+3. High-interest debt.
+4. Emergency fund.
+5. Material insurance coverage gaps.
+6. Tax-advantaged accounts and employer schemes.
+7. User-defined goals.
+8. Low-interest debt prepayment versus investing: show scenarios, liquidity effects, uncertainty, fees/tax flags and opportunity costs. Do not decide.
 
-This is the implemented support list, not complete ISO 4217 coverage. Reject
-any other currency until its exponent and test coverage are deliberately added.
+Each recommended action states evidence/source and period, annual impact and its label, effort, reversibility, and whether confirmation is required. Rank no more than three using transparent impact/effort reasoning. Never imply estimated savings are guaranteed.
 
-## Metric rules
+## Script contracts
 
-- Operating surplus = recognized income − consumption expenses. It is not
-  automatically the same as cash saved.
-- Savings rate = operating surplus / recognized income × 100, only when
-  recognized income is positive.
-- Debt is a liability balance, not the sum of historical EMI debits. Prefer
-  lender-reported outstanding principal.
-- Investment purchases allocate cash to assets; they are not consumption
-  expenses. Investment sale proceeds are not capital gains.
-- Net worth = supported asset values − supported liability values at a stated
-  valuation date.
+Run scripts; do not calculate mentally. Each accepts JSON, emits JSON, sends errors to stderr with non-zero exit, and supports --help. Monetary inputs are quoted decimal strings; INR amounts allow at most two fractional digits.
 
-## Calculation and data-quality rules
+- leak_finder.py: recurring debit candidates, possible subscriptions, duplicate-like patterns and amount increases. Annualisation is estimated.
+- fee_leakage.py: posted bank charges, late fees, card interest, forex markup and ATM fees.
+- category_trends.py: current category spending against recent monthly average; needs two months.
+- debt_whatifs.py: highest-rate-first and smallest-balance-first ordering from supplied APR/balance/payment. Never infer lender terms. Ranking is not a recommendation. Do not invent prepayment savings or term reductions where a lender schedule and prepayment assumptions are absent.
+- goal_funding.py: monthly amount from target less current funding over months; 0% return default. Non-zero return is a user-supplied estimate, not guaranteed.
+- cash_forecast.py: 30/60/90-day supplied recurring credits/bills/loan payments; flag dates below user's threshold. Variable spending/unlisted events are excluded.
 
-Define transaction date vs posted date and treatment of pending, reversed, and
-cancelled transactions. Use consistent signs and FX assumptions. Exclude
-confirmed internal transfers from consolidated income and consumption. Do not
-count card purchases and card settlement as two expenses. Separate
-`loan_principal` from interest only with evidence. State rounding and FX
-source/date. Keep actuals separate from projections.
+Reject malformed dates, invalid/non-finite amounts and excess precision. Forecasts are not guarantees. Separate principal from interest only with lender evidence.
 
-Check duplicates, missing fields, invalid dates/currencies, conflicting
-debit/credit indicators, period mismatches, repeated balance rows, missing
-pages, sequence gaps, and unexplained balance differences. Forecasts are not
-facts: state horizon, assumptions, scheduled obligations, variable-spend
-assumptions, and uncertainty. Never guarantee a future balance.
+## Safety and consent
+
+General education and trade-offs only. Never shame, push products or take financial actions. Never initiate payments, transfers, trades, applications, policy changes or cancellations. Never request credentials or full account numbers. Local profile changes require preview and explicit approval before writing. Profiles exclude credentials/full account numbers. Flag tax-relevant questions; do not calculate tax. Do not name securities, funds, insurance products or providers. For individual investment advice in India, refer to a SEBI-registered investment adviser.
