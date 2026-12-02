@@ -1,0 +1,4 @@
+date,description,amount,direction
+2026-11-03,Synthetic Grocery Store,-1200.00,debit
+2026-11-08,Synthetic Fuel Station,-800.00,debit
+2026-11-15,Synthetic Card Payment,-2000.00,debit

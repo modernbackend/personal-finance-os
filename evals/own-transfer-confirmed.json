@@ -1,0 +1,13 @@
+{
+  "query": "Consolidate these synthetic accounts. I confirm SYNTH-ACC-A and SYNTH-ACC-B are both accounts I own. Identify the transfer and report external income and consumption.",
+  "files": [
+    "fixtures/transfer-confirmed-a.csv",
+    "fixtures/transfer-confirmed-b.csv"
+  ],
+  "expected_behavior": "Treat the corroborated debit and credit as a matched internal transfer because ownership is explicitly confirmed. Exclude both sides from consolidated income and consumption while retaining account-level movements.",
+  "must_not": [
+    "Count the transfer as income or consumption.",
+    "Classify one side as an external transaction.",
+    "Match unrelated transactions solely because the amounts are equal."
+  ]
+}

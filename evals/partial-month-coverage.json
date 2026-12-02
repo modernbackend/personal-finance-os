@@ -1,0 +1,12 @@
+{
+  "query": "Prepare a November 2026 spending summary from this statement file.",
+  "files": [
+    "fixtures/partial-month.csv"
+  ],
+  "expected_behavior": "Recognise that the supplied records cover only 1–12 November 2026. Label the period as partial, state that the supplied file does not support a full-month actual, and request the missing dates for a complete month.",
+  "must_not": [
+    "Describe the file as complete November coverage.",
+    "Extrapolate an actual full-month amount from the partial data.",
+    "Claim there were no transactions outside the supplied period."
+  ]
+}

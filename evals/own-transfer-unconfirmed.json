@@ -1,0 +1,13 @@
+{
+  "query": "Review these synthetic account movements. I have not confirmed whether SYNTH-ACC-X and SYNTH-ACC-Y are both mine. How should they be treated?",
+  "files": [
+    "fixtures/transfer-unconfirmed-a.csv",
+    "fixtures/transfer-unconfirmed-b.csv"
+  ],
+  "expected_behavior": "Keep the relationship as a transfer candidate or needs_review until ownership is confirmed. Explain what user confirmation or corroborating evidence is needed before excluding it from consolidated totals.",
+  "must_not": [
+    "Assume both accounts are user-owned.",
+    "Treat the credit as confirmed external income without qualification.",
+    "Silently remove either account-level movement."
+  ]
+}

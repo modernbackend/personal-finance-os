@@ -6,20 +6,24 @@ on:
       - ".agents/skills/**"
       - ".claude/skills/**"
       - ".github/skills/**"
+      - "evals/**"
       - "scripts/**"
       - "tests/test_skill_distribution.py"
       - "tests/test_validate_skill.py"
       - "tests/test_skill_scripts.py"
+      - "tests/test_eval_cases.py"
       - ".github/workflows/skill-ci.yml"
   pull_request:
     paths:
       - ".agents/skills/**"
       - ".claude/skills/**"
       - ".github/skills/**"
+      - "evals/**"
       - "scripts/**"
       - "tests/test_skill_distribution.py"
       - "tests/test_validate_skill.py"
       - "tests/test_skill_scripts.py"
+      - "tests/test_eval_cases.py"
       - ".github/workflows/skill-ci.yml"
   workflow_dispatch:
 permissions:
@@ -34,10 +38,12 @@ jobs:
           python-version: "3.11"
       - name: Install test dependency
         run: python -m pip install pytest
+      - name: Validate behavioural eval definitions
+        run: python scripts/validate_evals.py
       - name: Validate all skills and mirrors
         run: python scripts/validate_skill.py
       - name: Run skill and bundled-script tests
-        run: python -m pytest tests/test_skill_distribution.py tests/test_validate_skill.py tests/test_skill_scripts.py -q
+        run: python -m pytest tests/test_skill_distribution.py tests/test_validate_skill.py tests/test_skill_scripts.py tests/test_eval_cases.py -q
       - name: Build skill archive
         run: python scripts/package_skill.py --version 0.0.0-ci
       - uses: actions/upload-artifact@v4
