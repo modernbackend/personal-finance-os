@@ -4,6 +4,7 @@ on:
     branches: [main, "feat/**"]
     paths:
       - "finance_engine/**"
+      - ".agents/skills/personal-finance-cfo/scripts/**"
       - "scripts/**"
       - "tests/**"
       - "pyproject.toml"

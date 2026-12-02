@@ -74,3 +74,24 @@ def test_plugin_manifests_reject_reserved_plugin_name_tmp_path_fixture(tmp_path:
     errors = []
     validate_plugin_manifests(tmp_path, errors)
     assert any("reserved prefix" in error for error in errors), errors
+
+def test_plugin_manifests_reject_non_kebab_marketplace_name_tmp_path_fixture(tmp_path: Path):
+    _write_fixture(tmp_path)
+    path = tmp_path / ".agents/plugins/marketplace.json"
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    payload["name"] = "Modern Backend"
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    errors = []
+    validate_plugin_manifests(tmp_path, errors)
+    assert any("marketplace name must be lowercase kebab-case" in error for error in errors), errors
+
+
+def test_plugin_manifests_require_skill_component_path_tmp_path_fixture(tmp_path: Path):
+    _write_fixture(tmp_path)
+    path = tmp_path / ".codex-plugin/plugin.json"
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    payload.pop("skills")
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    errors = []
+    validate_plugin_manifests(tmp_path, errors)
+    assert any("skills component path is required" in error for error in errors), errors

@@ -254,13 +254,15 @@ def validate_plugin_manifests(root: Path, errors: list[str]) -> None:
                 errors.append(f"{_display_path(plugin_path)}: version must match SKILL.md ({skill_version})")
         skills = plugin.get("skills")
         skill_paths = skills if isinstance(skills, list) else [skills]
+        if not skill_paths or any(component is None for component in skill_paths):
+            errors.append(f"{_display_path(plugin_path)}: at least one skills component path is required")
         for component in skill_paths:
             if component is not None:
                 _validate_component_path(component, root, f"{_display_path(plugin_path)} skills", errors)
 
         market_name = marketplace.get("name")
-        if not isinstance(market_name, str) or not market_name:
-            errors.append(f"{_display_path(marketplace_path)}: marketplace name is required")
+        if not isinstance(market_name, str) or not NAME_RE.fullmatch(market_name):
+            errors.append(f"{_display_path(marketplace_path)}: marketplace name must be lowercase kebab-case")
         entries = marketplace.get("plugins")
         if not isinstance(entries, list) or not entries:
             errors.append(f"{_display_path(marketplace_path)}: plugins must be a non-empty array")
