@@ -161,3 +161,25 @@ def test_profile_allows_safe_alias(tmp_path):
     proposed.write_text(json.dumps({"owned_account_aliases": ["Synthetic HDFC Main", "FakeCard-01"]}), encoding="utf-8")
     result = subprocess.run([sys.executable, str(SCRIPT_DIR / "profile_store.py"), str(proposed)], text=True, capture_output=True)
     assert result.returncode == 0, result.stderr
+
+
+def test_validator_rejects_readme_only_fixture_and_answer_leaking_query(tmp_path):
+    import importlib.util
+
+    validator_path = Path("scripts/validate_evals.py")
+    spec = importlib.util.spec_from_file_location("validate_evals", validator_path)
+    module = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(module)
+    case = {"query": "Find the recurring StreamFake subscription candidate and mark it possible.", "files": ["README.md"], "expected_behavior": "Report a candidate.", "must_not": ["invent data"]}
+    case_path = tmp_path / "bad.json"
+    case_path.write_text(json.dumps(case), encoding="utf-8")
+    fixture = tmp_path / "README.md"
+    fixture.write_text("# only docs", encoding="utf-8")
+    original_evals = module.EVALS
+    module.EVALS = tmp_path
+    try:
+        (tmp_path / "bad.json").write_text(json.dumps(case), encoding="utf-8")
+        assert module.validate() == 1
+    finally:
+        module.EVALS = original_evals
