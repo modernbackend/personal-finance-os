@@ -13,7 +13,6 @@ on:
       - "tests/test_skill_scripts.py"
       - "tests/test_eval_cases.py"
       - "tests/test_skill_artifact_hygiene.py"
-      - "tests/test_skill_artifact_hygiene.py"
       - ".github/workflows/skill-ci.yml"
   pull_request:
     paths:
