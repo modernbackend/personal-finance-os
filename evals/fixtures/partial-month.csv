@@ -1,0 +1,5 @@
+date,description,amount,direction
+2026-11-01,Synthetic Market,-450.00,debit
+2026-11-04,Synthetic Pharmacy,-220.00,debit
+2026-11-08,Synthetic Transport,-180.00,debit
+2026-11-12,Synthetic Utilities,-900.00,debit

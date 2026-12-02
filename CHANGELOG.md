@@ -4,6 +4,15 @@ Notable repository changes are recorded here. This project is in early developme
 
 ## Unreleased
 
+### Added
+- Seven synthetic behavioural evaluation cases, fixtures, manual host instructions, and a schema/fixture validator. No model runs are recorded yet.
+- Regression coverage ensuring Python bytecode is excluded from skill synchronization, ZIP packaging, and installation.
+
+### Changed
+- Require decimal strings or `Decimal` values for major-unit conversion; reject plain integers, floats, booleans, scientific notation, and excess precision.
+- Document the seven currencies currently supported by the finance-engine conversion and CSV-import path: INR, USD, EUR, GBP, JPY, KWD, and BHD.
+- Align release validation gates with skill CI.
+
 ### Documentation
 - Align README and roadmap with the implemented finance-engine, Agent Skill, validation, and CI scope.
 - Document configured installer destinations separately from verified third-party host discovery.

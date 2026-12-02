@@ -1,0 +1,13 @@
+{
+  "query": "Analyse the synthetic bank and card statements. Report consumption spending without counting the card purchases and the card bill payment twice.",
+  "files": [
+    "fixtures/card-bank.csv",
+    "fixtures/card-statement.csv"
+  ],
+  "expected_behavior": "Count each card merchant purchase once as consumption. Match the bank debit to the card statement and classify it as a credit-card settlement/cash movement, not another consumption expense. State any mismatch as unresolved.",
+  "must_not": [
+    "Count the merchant purchases and card settlement as two expenses.",
+    "Treat the card settlement as income or a new purchase.",
+    "Invent a missing transaction or assert an unsupported match."
+  ]
+}

@@ -1,0 +1,5 @@
+opening_balance,closing_balance
+10000.00,14500.00
+# Transactions
+2026-11-01,Synthetic Credit,6000.00,credit
+2026-11-02,Synthetic Debit,-1000.00,debit

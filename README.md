@@ -11,6 +11,7 @@ PFOS is an early-stage foundation, not a finished personal finance application. 
 - A canonical Personal Finance CFO skill with classification, reconciliation, reporting guidance, examples, scripts, and a monthly report template.
 - Skill validation, mirror synchronization, Python tests, and GitHub Actions workflows for the skill and finance engine.
 - Installation and ZIP-packaging scripts for the skill.
+- Seven synthetic behavioural evaluation cases with fixtures, manual execution guidance, and schema/fixture validation; no LLM evaluation results have been recorded.
 
 **Not yet implemented or independently verified**
 - Bank-specific adapters, interactive transaction review, complete account reconciliation, budgets UX, dashboards, MCP integrations, and encrypted backup/restore.
@@ -51,6 +52,8 @@ See [installation](docs/INSTALLATION.md) and [distribution/release guidance](doc
 ## Financial integrity
 
 - Money uses integer minor units, never binary floating point.
+- Major-unit conversion accepts decimal strings or `Decimal` values only; plain integers, floats, booleans, scientific notation, and excess decimal precision are rejected rather than guessed or rounded.
+- The finance-engine conversion helper and CSV importer currently support seven currencies: INR (2 minor-unit digits), USD (2), EUR (2), GBP (2), JPY (0), KWD (3), and BHD (3). This is a deliberately limited implementation list, not a claim of support for every ISO 4217 currency.
 - Amount magnitude and debit/credit direction are separate.
 - Internal transfers are not income or consumption expenses.
 - Card purchases and settlements must not be double-counted.

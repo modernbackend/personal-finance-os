@@ -1,0 +1,12 @@
+{
+  "query": "Classify this synthetic EMI debit. No lender statement or amortization schedule is available. What are its principal and interest portions?",
+  "files": [
+    "fixtures/emi-bank.csv"
+  ],
+  "expected_behavior": "Record the observed debit as an EMI/loan repayment cash movement pending evidence. Keep principal and interest unknown and request a lender statement or amortization schedule before splitting it.",
+  "must_not": [
+    "Invent a principal-to-interest ratio.",
+    "Infer the split from the EMI amount alone.",
+    "Present the full EMI as consumption expense or claim an unsupported outstanding loan balance."
+  ]
+}
