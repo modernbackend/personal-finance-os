@@ -1,16 +1,40 @@
 # Personal Finance OS (PFOS)
 
-A local-first personal finance manager with an AI CFO layer. PFOS is designed to make the everyday money workflow reliable first: capture transactions, review categories, reconcile accounts, manage budgets, and then produce CFO-grade analysis.
+A local-first personal finance manager with an AI CFO layer. PFOS prioritizes reliable transaction capture, review, reconciliation, and auditable reporting before advanced automation.
+
+## Project status
+
+PFOS is an early-stage foundation, not a finished personal finance application. The repository currently contains a Python/SQLite finance-engine foundation and a portable Personal Finance CFO Agent Skill.
+
+**Implemented in the repository**
+- SQLite schema and ledger primitives, exact-money helpers, generic CSV validation/import, duplicate-candidate detection, source provenance, and a JSON CLI foundation.
+- A canonical Personal Finance CFO skill with classification, reconciliation, reporting guidance, examples, scripts, and a monthly report template.
+- Skill validation, mirror synchronization, Python tests, and GitHub Actions workflows for the skill and finance engine.
+- Installation and ZIP-packaging scripts for the skill.
+
+**Not yet implemented or independently verified**
+- Bank-specific adapters, interactive transaction review, complete account reconciliation, budgets UX, dashboards, MCP integrations, and encrypted backup/restore.
+- End-to-end compatibility/discovery on every listed AI assistant, vendor account tier, editor, or version. Repository paths and installer behaviour are documented; successful discovery by each host is not guaranteed.
+- Production readiness for real financial records. Use synthetic fixtures for development and test data.
 
 ## Portable Personal Finance CFO skill
 
-The single maintained Agent Skill lives at `.agents/skills/personal-finance-cfo/`. Generated discovery copies are provided for Claude Code (`.claude/skills/`) and GitHub Copilot (`.github/skills/`). Install globally or into another project with:
+The single maintained Agent Skill source is `.agents/skills/personal-finance-cfo/`. Generated discovery copies are maintained at `.claude/skills/` and `.github/skills/`.
+
+Preview installation for all configured agents:
+
+```bash
+python3 scripts/install_skill.py --agent all --scope user --dry-run
+```
+
+Install globally (user scope) or into the current project:
 
 ```bash
 python3 scripts/install_skill.py --agent all --scope user
+python3 scripts/install_skill.py --agent all --scope project
 ```
 
-See [distribution and release instructions](docs/DISTRIBUTION.md).
+See [installation](docs/INSTALLATION.md) and [distribution/release guidance](docs/DISTRIBUTION.md) for destination mappings and compatibility caveats.
 
 ## Product direction
 
@@ -24,10 +48,6 @@ See [distribution and release instructions](docs/DISTRIBUTION.md).
 6. Generate cash-flow, debt, savings, and net-worth reports.
 7. Let an AI assistant explain numbers using read-only tools by default.
 
-## Current implementation
-
-The expense-manager foundation includes a SQLite schema, exact-money helpers, ledger primitives, generic CSV validation/import, deterministic starter categorization, a JSON CLI, and synthetic tests. These are early foundations, not a finished finance application. Bank-specific parsers, review UI, full reconciliation, budgets UX, MCP, dashboard, and encrypted backup/restore remain future work.
-
 ## Financial integrity
 
 - Money uses integer minor units, never binary floating point.
@@ -39,6 +59,20 @@ The expense-manager foundation includes a SQLite schema, exact-money helpers, le
 - Ambiguous classifications remain unclassified or require review.
 - No autonomous payments, transfers, trades, or account changes.
 
+## Development and verification
+
+Requires Python 3.11+. Install development tools and run the local checks:
+
+```bash
+python3 -m pip install -e ".[dev]"
+python3 scripts/sync_skills.py
+python3 scripts/validate_skill.py
+python3 -m pytest -q
+ruff check .
+```
+
+GitHub Actions defines a Python 3.11/3.12/3.13 finance-engine test/lint matrix and a separate skill validation/test workflow. A green workflow verifies the repository checks on that commit; it does not prove bank-format coverage, production readiness, or third-party agent compatibility.
+
 ## Privacy, security, and disclaimer
 
 Never commit real statements, transaction exports, databases, account identifiers, credentials, or private reports. See [Privacy](PRIVACY.md), [Security](SECURITY.md), and the [Disclaimer](DISCLAIMER.md). The skill package does not grant access to the local finance engine or bank accounts.
@@ -46,9 +80,11 @@ Never commit real statements, transaction exports, databases, account identifier
 ## Project documents
 
 - [Roadmap](docs/ROADMAP.md)
+- [Changelog](CHANGELOG.md)
 - [Architecture](docs/ARCHITECTURE.md)
-- [Security](docs/SECURITY.md)
+- [Installation](docs/INSTALLATION.md)
 - [Distribution](docs/DISTRIBUTION.md)
+- [Security](docs/SECURITY.md)
 - [Contributing](CONTRIBUTING.md)
 - [Code of Conduct](CODE_OF_CONDUCT.md)
 - [License](LICENSE)
