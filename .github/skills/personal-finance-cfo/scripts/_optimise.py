@@ -15,7 +15,7 @@ WEEKLY_INTERVAL_DAYS = (5, 9)
 ANNUAL_INTERVAL_DAYS = (330, 400)
 MIN_OCCURRENCES_CONFIDENT = 3
 MIN_OCCURRENCES_LOW_CONFIDENCE = 2
-MAX_AMOUNT_VARIATION_PERCENT = Decimal("10")
+MAX_AMOUNT_VARIATION_PERCENT = Decimal("15")
 MIN_TREND_HISTORY_MONTHS = 2
 DISPLAY_PERCENT_PLACES = Decimal("0.01")
 
@@ -34,8 +34,6 @@ def dec(value, label):
 
 def money(value, label="amount"):
     result = dec(value, label)
-    if result.as_tuple().exponent < -2:
-        raise ValueError(f"{label} has more than 2 decimal places")
     return result
 
 
@@ -125,8 +123,11 @@ def leaks(data):
         amounts = [item["amount_d"] for item in items]
         baseline = sorted(amounts)[len(amounts) // 2]
         variance = max(abs(amount - baseline) for amount in amounts) / baseline * 100 if baseline else Decimal("0")
-        if variance > MAX_AMOUNT_VARIATION_PERCENT:
-            # A modest upward price change is reported, but cannot exceed the same 10% gate.
+        monotonic = all(left <= right for left, right in zip(amounts, amounts[1:])) or all(
+            left >= right for left, right in zip(amounts, amounts[1:])
+        )
+        if variance > MAX_AMOUNT_VARIATION_PERCENT or not monotonic:
+            # Reject fluctuating variable spend; a stable or monotonic price change is still a candidate.
             continue
         low_confidence = len(items) < MIN_OCCURRENCES_CONFIDENT
         latest = amounts[-1]
@@ -193,18 +194,22 @@ def trends(data):
         monthly[key] = monthly.get(key, Decimal("0")) + row["amount_d"]
 
     present_months = sorted({(year, month) for year, month, _ in monthly})
-    if len(present_months) < MIN_TREND_HISTORY_MONTHS + 1:
-        return {"status": "unavailable", "reason": "too little history", "months_used": len(present_months), "categories": {}}
+    if not present_months:
+        return {"status": "unavailable", "reason": "no dated transactions", "months_used": 0, "categories": {}}
+    first_year, first_month = present_months[0]
     latest_year, latest_month = present_months[-1]
+    first_index = first_year * 12 + first_month - 1
+    current_index = latest_year * 12 + latest_month - 1
+    calendar_months = [
+        (index // 12, index % 12 + 1)
+        for index in range(first_index, current_index + 1)
+    ]
+    if len(calendar_months) < MIN_TREND_HISTORY_MONTHS + 1:
+        return {"status": "unavailable", "reason": "too little history", "months_used": len(calendar_months), "categories": {}}
     history_count = int(data.get("average_months", 3))
     if history_count <= 0:
         raise ValueError("average_months must be positive")
-    current_index = latest_year * 12 + latest_month - 1
-    history = []
-    for offset in range(min(history_count, current_index)):
-        index = current_index - offset - 1
-        history.append((index // 12, index % 12 + 1))
-    history.reverse()
+    history = calendar_months[:-1][-history_count:]
     if len(history) < MIN_TREND_HISTORY_MONTHS:
         return {"status": "unavailable", "reason": "too little history", "months_used": len(history), "categories": {}}
 

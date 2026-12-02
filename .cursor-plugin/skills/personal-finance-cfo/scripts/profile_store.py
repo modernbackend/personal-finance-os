@@ -8,8 +8,8 @@ import tempfile
 from pathlib import Path
 
 FORBIDDEN = {"password", "credential", "otp", "cvv", "pin", "account_number", "card_number", "upi_id"}
-LONG_DIGIT_RUN = re.compile(r"(?<!\\d)\\d{8,}(?!\\d)")
-UPI_HANDLE = re.compile(r"(?i)(?<![\\w.+-])[a-z0-9._+-]{2,}@[a-z][a-z0-9.-]{1,}")
+LONG_DIGIT_RUN = re.compile(r"(?<!\d)\d{8,}(?!\d)")
+UPI_HANDLE = re.compile(r"(?i)(?<![\w.+-])[a-z0-9._+-]{2,}@[a-z][a-z0-9.-]{1,}")
 
 
 def validate(value, path="profile"):

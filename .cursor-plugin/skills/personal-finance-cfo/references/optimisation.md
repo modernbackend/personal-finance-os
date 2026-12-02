@@ -22,7 +22,7 @@ The leak finder groups posted debits by exact merchant/description identity. Nam
 
 - At least **3 occurrences** are required for a normal `possible` candidate. Exactly 2 may be shown only as `low_confidence`.
 - Monthly intervals must each be **26–35 days**, weekly intervals **5–9 days**, or annual intervals **330–400 days**. All consecutive intervals must map to the same frequency. Irregular gaps are not recurring evidence.
-- Amount variation is capped at **10%** from the median baseline. A modest upward step is reported separately as a price increase; amounts outside tolerance are not flagged. Amounts are never silently averaged.
+- Amount variation is capped at **15%** from the median baseline. The sequence must be stable or monotonic (non-decreasing or non-increasing); fluctuating variable spend is rejected. A monotonic price step is reported separately. Amounts are never silently averaged.
 - Annualisation uses the detected frequency: monthly × 12, weekly × 365/7, annual × 1. Results are estimated, not guaranteed savings.
 - These thresholds intentionally prefer missed candidates over false positives. A two-row candidate remains low confidence even when its dates and amount appear regular.
 

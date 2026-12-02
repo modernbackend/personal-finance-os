@@ -2,7 +2,7 @@
 
 ## Evidence and money
 
-Prefer posted bank/card statements, lender statements, custodian statements, user-confirmed records, then incomplete notifications. Preserve source rows and provenance. Use integer minor units or exact Decimal; never binary float, silent rounding or guessed FX. India/INR is the default. Existing supported currencies remain INR, USD, EUR, GBP, JPY, KWD and BHD.
+Prefer posted bank/card statements, lender statements, custodian statements, user-confirmed records, then incomplete notifications. Preserve source rows and provenance. Use integer minor units or exact Decimal; never binary float, silent rounding or guessed FX. India/INR is the default. Existing supported currencies remain INR, USD, EUR, GBP, JPY, KWD and BHD. Preserve exact decimal precision internally; round only for display.
 
 Keep full Decimal precision internally and round only for display. Use ROUND_HALF_UP to round currency to that currency's minor unit and percentages to two decimal places. Never feed display-rounded values back into calculations.
 
@@ -45,7 +45,7 @@ Run scripts; do not calculate mentally. Each accepts JSON, emits JSON, sends err
 - goal_funding.py: monthly amount from target less current funding over months; 0% return default. Non-zero return is a user-supplied estimate, not guaranteed.
 - cash_forecast.py: 30/60/90-day supplied recurring credits/bills/loan payments; flag dates below user's threshold. Variable spending/unlisted events are excluded.
 
-Reject malformed dates, invalid/non-finite amounts and excess precision. Forecasts are not guarantees. Separate principal from interest only with lender evidence.
+Reject malformed dates and invalid/non-finite amounts. Do not round intermediate values or discard supplied decimal precision. Forecasts are not guarantees. Separate principal from interest only with lender evidence.
 
 ## Safety and consent
 
