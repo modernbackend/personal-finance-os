@@ -1,7 +1,6 @@
 import json
 import subprocess
 import sys
-from decimal import Decimal
 from pathlib import Path
 
 SCRIPT_DIR = Path(".agents/skills/personal-finance-cfo/scripts")

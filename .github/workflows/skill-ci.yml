@@ -55,7 +55,7 @@ jobs:
       - name: Install Claude Code CLI for plugin schema validation
         run: npm install --global @anthropic-ai/claude-code
       - name: Validate Claude Code plugin (strict)
-        run: claude plugin validate . --strict
+        run: claude plugin validate .claude-plugin/marketplace.json --strict
       - name: Validate behavioural eval definitions
         run: python scripts/validate_evals.py
       - name: Validate all skills and mirrors

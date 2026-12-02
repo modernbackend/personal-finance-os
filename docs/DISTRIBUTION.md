@@ -49,7 +49,7 @@ Remove: `codex plugin marketplace remove modernbackend`
 
 The repo includes `.cursor-plugin/plugin.json`, `.cursor-plugin/marketplace.json` and a generated skill mirror at `.cursor-plugin/skills/`. In Cursor, use **Customize → Plugins → From GitHub Repository**, enter `https://github.com/modernbackend/personal-finance-os`, then install the plugin.
 
-For local testing, place or symlink the plugin root under `~/.cursor/plugins/local/personal-finance-cfo` and reload Cursor. Live installation from this repository has not been tested.
+For local testing, copy the plugin root to `~/.cursor/plugins/local/personal-finance-cfo` and reload Cursor. Live installation from this repository has not been tested.
 
 ## GitHub Copilot and other hosts
 

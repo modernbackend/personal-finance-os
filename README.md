@@ -4,7 +4,7 @@ Local-first personal finance engine and AI CFO skill. The CFO now adds determini
 
 ## Project status
 
-The canonical Agent Skill source is `.agents/skills/personal-finance-cfo/`. Generated copies live in `.claude/skills/` and `.github/skills/`. Skill version: **0.3.2**.
+The canonical Agent Skill source is `.agents/skills/personal-finance-cfo/`. Generated copies live in `.claude/skills/`, `.github/skills/`, and `.cursor-plugin/skills/`. Skill version: **0.3.2**.
 
 The optimisation layer includes exact-Decimal JSON scripts for conservative recurring-charge detection, posted fees, continuous monthly category trends, shared-budget debt strategy estimates, goal funding and scheduled cash forecasting; a screened local profile workflow; an optimisation report template; and runnable synthetic behavioural eval fixtures. No runtime dependencies are added.
 

@@ -10,7 +10,11 @@ Each JSON case contains:
 - `expected_behavior`: required safe and accurate behaviour;
 - `must_not`: prohibited behaviours that make a run fail.
 
-Use only the synthetic CSV files in `fixtures/`. Never substitute real account statements or personal information.
+Use only the synthetic CSV and JSON files in `fixtures/`. Never substitute real account statements or personal information.
+
+## Synthetic fixtures
+
+The optimisation cases use fabricated fixtures: card debt, emergency-fund inputs, posted fees, empty profile state, an investment-advice request, overspending transactions, debt prepayment scenarios, and recurring-charge transactions. All names, balances, rates, amounts and dates are synthetic.
 
 ## Run cases manually
 

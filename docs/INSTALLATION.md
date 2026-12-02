@@ -35,7 +35,7 @@ The official Codex guide documents marketplace add/upgrade/remove and the `/plug
 
 Open **Customize → Plugins → From GitHub Repository**, enter `https://github.com/modernbackend/personal-finance-os`, then install Personal Finance CFO.
 
-For local testing, place or symlink the repository plugin root at `~/.cursor/plugins/local/personal-finance-cfo` and reload Cursor.
+For local testing, copy the repository plugin root to `~/.cursor/plugins/local/personal-finance-cfo` and reload Cursor.
 
 The manifest and repository import format are documented; live installation remains untested (2026-12-02).
 

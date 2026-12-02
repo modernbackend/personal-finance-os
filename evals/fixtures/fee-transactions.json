@@ -1,0 +1,25 @@
+{
+  "transactions": [
+    {
+      "date": "2026-02-07",
+      "merchant": "FakeBank monthly charge",
+      "amount": "25.00",
+      "type": "bank_charge",
+      "direction": "debit"
+    },
+    {
+      "date": "2026-02-10",
+      "merchant": "FakeCard interest",
+      "amount": "180.00",
+      "type": "card_interest",
+      "direction": "debit"
+    },
+    {
+      "date": "2026-02-11",
+      "merchant": "Synthetic Grocer",
+      "amount": "999.00",
+      "type": "purchase",
+      "direction": "debit"
+    }
+  ]
+}

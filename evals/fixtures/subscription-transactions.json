@@ -1,0 +1,28 @@
+{
+  "transactions": [
+    {
+      "date": "2026-01-05",
+      "merchant": "StreamFake",
+      "amount": "99.00",
+      "direction": "debit"
+    },
+    {
+      "date": "2026-02-05",
+      "merchant": "StreamFake",
+      "amount": "99.00",
+      "direction": "debit"
+    },
+    {
+      "date": "2026-03-05",
+      "merchant": "StreamFake",
+      "amount": "109.00",
+      "direction": "debit"
+    },
+    {
+      "date": "2026-02-12",
+      "merchant": "Synthetic Electronics",
+      "amount": "4999.00",
+      "direction": "debit"
+    }
+  ]
+}
