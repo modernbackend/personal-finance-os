@@ -37,7 +37,7 @@ def to_minor_units(amount: str | Decimal, exponent: int = 2) -> int:
     if isinstance(amount, (bool, int, float)):
         raise ValueError("Major-unit amount must be a decimal string or Decimal; integers, floats, and bool are not accepted")
     if isinstance(amount, str):
-        if re.search(r"[eE]", amount):
+        if re.fullmatch(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)[eE][+-]?\d+", amount.strip()):
             raise ValueError("Scientific notation is not accepted for monetary amounts")
         try:
             value = Decimal(amount)
