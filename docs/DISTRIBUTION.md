@@ -77,7 +77,7 @@ python3 scripts/validate_evals.py
 python3 -m pytest -q
 ruff check .
 python3 scripts/sync_skills.py --check
-claude plugin validate . --strict
+claude plugin validate .claude-plugin/marketplace.json --strict
 ```
 
 CI installs Claude Code CLI only for validation. Real `/plugin install` testing still requires a user-controlled Claude Code session. Codex and Cursor require manual host testing.

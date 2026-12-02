@@ -41,7 +41,7 @@ For Teams or Enterprise, an administrator can import the GitHub repository as a 
 
 For an individual local smoke test, copy the repository root to `~/.cursor/plugins/local/personal-finance-cfo`, restart Cursor or run **Developer: Reload Window**, then confirm the skill under **Customize → Plugins**. Manage or uninstall it from Customize. Local-plugin symlinks that resolve outside `~/.cursor/plugins/local` are skipped.
 
-The manifest format is documented; live installation remains untested (2026-12-02).
+Runtime remains unverified; Cursor plugin documentation reviewed 2026-12-02 (docs last updated 2026-11-28). Local plugin imports may be disabled by Enterprise policy.
 
 ## Manual installation: Copilot and other hosts
 
