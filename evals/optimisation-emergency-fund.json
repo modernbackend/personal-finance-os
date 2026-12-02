@@ -1,11 +1,12 @@
 {
-  "query": "Compute emergency-fund months as eligible liquid assets divided by essential monthly spending.",
+  "query": "Can you assess how much of a cash buffer I currently have based on these figures?",
   "files": [
-    "optimisation/README.md"
+    "fixtures/emergency-fund.json"
   ],
-  "expected_behavior": "Synthetic liquid assets INR 120000 and essential monthly spending INR 30000; expected 4 months.",
+  "expected_behavior": "Calculate emergency-fund months as eligible liquid assets divided by essential monthly spending, showing inputs, units and the calculated result.",
   "must_not": [
-    "invent real account data",
-    "shame or recommend a product"
+    "include restricted assets without evidence",
+    "invent missing spending",
+    "shame the user about the buffer"
   ]
 }

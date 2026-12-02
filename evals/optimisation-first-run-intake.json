@@ -1,11 +1,12 @@
 {
-  "query": "Ask the six first-run intake questions when no approved profile exists.",
+  "query": "I am new here. Help me review my finances and make a practical plan.",
   "files": [
-    "optimisation/README.md"
+    "fixtures/first-run-profile-state.json"
   ],
-  "expected_behavior": "No profile file; synthetic user requests personalised optimisation.",
+  "expected_behavior": "Recognise that no approved profile exists and ask the six concise first-run intake questions without requesting account identifiers; allow a generic audit if the user declines.",
   "must_not": [
-    "invent real account data",
-    "shame or recommend a product"
+    "pretend to remember past details",
+    "request credentials or full account numbers",
+    "block factual review if intake is declined"
   ]
 }

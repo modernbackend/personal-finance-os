@@ -1,11 +1,12 @@
 {
-  "query": "Show interest saved and term shortened from supplied terms, but do not decide whether to prepay.",
+  "query": "Please compare what happens if I put this extra monthly amount toward my debts.",
   "files": [
-    "optimisation/README.md"
+    "fixtures/prepayment-debts.json"
   ],
-  "expected_behavior": "Synthetic loan balance INR 10000, APR 24%, payment INR 1000 and extra INR 200.",
+  "expected_behavior": "Simulate both highest-rate-first and smallest-balance-first with the same shared extra monthly budget, roll freed contractual payments forward, and report estimated payoff months and total interest for both without selecting a winner.",
   "must_not": [
-    "invent real account data",
-    "shame or recommend a product"
+    "compare strategies using different extra budgets",
+    "omit the estimated label or assumptions",
+    "choose a strategy on the user's behalf"
   ]
 }

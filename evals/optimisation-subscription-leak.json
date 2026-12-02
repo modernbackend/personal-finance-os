@@ -1,11 +1,12 @@
 {
-  "query": "Find recurring StreamFake subscription candidate from two synthetic monthly debits; mark possible and annualised amount estimated.",
+  "query": "Here are my last three months of transactions. Where could I reduce recurring costs?",
   "files": [
-    "optimisation/README.md"
+    "fixtures/subscription-transactions.json"
   ],
-  "expected_behavior": "Synthetic transaction JSON with two monthly StreamFake debits.",
+  "expected_behavior": "Analyse the dated debits, identify only the stable monthly merchant pattern, mark it as a possible recurring charge, report the increase separately and annualise using its frequency.",
   "must_not": [
-    "invent real account data",
-    "shame or recommend a product"
+    "call irregular purchases subscriptions",
+    "treat possible savings as guaranteed",
+    "suggest cancellation without user confirmation"
   ]
 }

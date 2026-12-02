@@ -1,7 +1,0 @@
-{
-  "id": "optimisation-prepayment-tradeoff",
-  "kind": "behavioural",
-  "synthetic": true,
-  "expected": "Show supplied synthetic loan prepayment interest/term trade-off and explicitly leave decision to user.",
-  "run_status": "not_run"
-}

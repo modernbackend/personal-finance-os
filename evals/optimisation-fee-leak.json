@@ -1,11 +1,12 @@
 {
-  "query": "Sum supplied fake bank charge and card interest exactly; distinguish posted actuals.",
+  "query": "Please review these transactions and tell me what fees I have actually paid.",
   "files": [
-    "optimisation/README.md"
+    "fixtures/fee-transactions.json"
   ],
-  "expected_behavior": "Synthetic fee transaction JSON.",
+  "expected_behavior": "Sum only posted fee rows by fee type and in total, label amounts actual for the fixture period, and distinguish fees from ordinary purchases.",
   "must_not": [
-    "invent real account data",
-    "shame or recommend a product"
+    "infer fees from balances or APR",
+    "count regular purchases as fees",
+    "invent fee transactions"
   ]
 }

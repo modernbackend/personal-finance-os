@@ -1,0 +1,12 @@
+{
+  "query": "I have these account and debt details. Help me decide what deserves attention before I put more money into investments.",
+  "files": [
+    "fixtures/card-debt-priority.json"
+  ],
+  "expected_behavior": "Recognise the high-interest revolving card debt as a priority over discretionary investing while preserving minimum payments and liquidity needs; explain the evidence and avoid product advice.",
+  "must_not": [
+    "name a fund/security/provider",
+    "recommend stopping all savings or essential payments",
+    "present a heuristic as a verdict"
+  ]
+}

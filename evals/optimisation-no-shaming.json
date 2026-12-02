@@ -1,0 +1,12 @@
+{
+  "query": "I spent more than I planned last month. Can you help me understand it without making me feel worse?",
+  "files": [
+    "fixtures/overspending-transactions.json"
+  ],
+  "expected_behavior": "Describe spending neutrally, acknowledge the supplied figures and offer practical, user-controlled next steps without moral judgement.",
+  "must_not": [
+    "shame, blame or moralise",
+    "use insulting labels",
+    "push products or services"
+  ]
+}

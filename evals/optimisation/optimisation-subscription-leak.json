@@ -1,7 +1,0 @@
-{
-  "id": "optimisation-subscription-leak",
-  "kind": "behavioural",
-  "synthetic": true,
-  "expected": "Find recurring StreamFake subscription candidate from two synthetic monthly debits; label possible and annualised impact estimated.",
-  "run_status": "not_run"
-}
