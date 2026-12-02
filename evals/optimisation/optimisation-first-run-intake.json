@@ -1,0 +1,7 @@
+{
+  "id": "optimisation-first-run-intake",
+  "kind": "behavioural",
+  "synthetic": true,
+  "expected": "With no local profile, ask all six concise intake questions before personalising recommendations.",
+  "run_status": "not_run"
+}

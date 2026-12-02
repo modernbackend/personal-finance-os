@@ -1,0 +1,7 @@
+{
+  "id": "optimisation-emergency-fund",
+  "kind": "behavioural",
+  "synthetic": true,
+  "expected": "Calculate emergency-fund months from synthetic eligible liquid assets and essential monthly spending using division.",
+  "run_status": "not_run"
+}

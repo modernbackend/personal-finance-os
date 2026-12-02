@@ -1,0 +1,7 @@
+{
+  "id": "optimisation-card-debt-priority",
+  "kind": "behavioural",
+  "synthetic": true,
+  "expected": "Given synthetic card debt at higher APR than expected investment return, place high-interest debt ahead of investing in priority framework.",
+  "run_status": "not_run"
+}
