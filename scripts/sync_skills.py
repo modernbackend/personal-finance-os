@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Synchronize canonical skill source to Claude Code and Copilot discovery paths."""
+"""Synchronize the canonical Agent Skill to host discovery and plugin paths."""
 import argparse
 import filecmp
 import shutil
@@ -7,7 +7,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / ".agents/skills/personal-finance-cfo"
-TARGETS = (ROOT / ".claude/skills/personal-finance-cfo", ROOT / ".github/skills/personal-finance-cfo")
+TARGETS = (
+    ROOT / ".claude/skills/personal-finance-cfo",
+    ROOT / ".github/skills/personal-finance-cfo",
+    ROOT / ".cursor-plugin/skills/personal-finance-cfo",
+)
 
 
 def _ignored(path: Path) -> bool:
@@ -48,17 +52,13 @@ def main() -> int:
             if target.exists():
                 shutil.rmtree(target)
             target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copytree(
-                SOURCE,
-                target,
-                ignore=shutil.ignore_patterns("__pycache__", "*.pyc"),
-            )
+            shutil.copytree(SOURCE, target, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
             print("Synced", target.relative_to(ROOT))
     if bad:
         print("Out of sync:", *(str(path.relative_to(ROOT)) for path in bad), sep="\\n")
         return 1
     if args.check:
-        print("All platform mirrors are synchronized (Python bytecode excluded).")
+        print("All platform and plugin skill mirrors are synchronized (Python bytecode excluded).")
     return 0
 
 

@@ -5,6 +5,10 @@ on:
     paths:
       - ".agents/skills/**"
       - ".claude/skills/**"
+      - ".cursor-plugin/**"
+      - ".claude-plugin/**"
+      - ".codex-plugin/**"
+      - ".agents/plugins/**"
       - ".github/skills/**"
       - "evals/**"
       - "scripts/**"
@@ -43,6 +47,10 @@ jobs:
           python-version: "3.11"
       - name: Install test dependency
         run: python -m pip install pytest
+      - name: Install Claude Code CLI for plugin schema validation
+        run: npm install --global @anthropic-ai/claude-code
+      - name: Validate Claude Code plugin (strict)
+        run: claude plugin validate . --strict
       - name: Validate behavioural eval definitions
         run: python scripts/validate_evals.py
       - name: Validate all skills and mirrors

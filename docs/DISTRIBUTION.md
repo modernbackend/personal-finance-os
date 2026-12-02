@@ -1,86 +1,96 @@
 # Skill distribution and releases
 
-## Source of truth
+## Canonical source and generated mirrors
 
-The canonical Agent Skill source is `.agents/skills/personal-finance-cfo/`. Claude Code and GitHub Copilot discovery copies live in `.claude/skills/` and `.github/skills/`. Edit only the canonical source, then run:
+The canonical Agent Skill is `.agents/skills/personal-finance-cfo/`. Edit only that directory, then run:
 
 ```bash
 python3 scripts/sync_skills.py
 python3 scripts/validate_skill.py
 ```
 
-CI checks exact file parity between the canonical source and generated copies. The repository's automated checks validate repository content; they do not test whether an external agent host discovers or correctly executes the skill.
+The synchronizer generates:
+- `.claude/skills/personal-finance-cfo/` for legacy/manual Claude discovery.
+- `.github/skills/personal-finance-cfo/` for Copilot discovery.
+- `.cursor-plugin/skills/personal-finance-cfo/` for the Cursor plugin payload.
 
-## Install
+All mirrors include `agents/openai.yaml` and are checked for exact parity. The Claude plugin declares only `./.agents/skills/`; its plugin cache does not scan the generated `.claude/skills/` or `.github/skills/` folders as plugin components. Do not install the native Claude plugin and manual Claude copy together.
 
-Requires Python 3.11+ and a clone/download of this repository.
+## Claude Code — docs verified, runtime untested (2026-12-02)
 
-Preview the configured destinations:
-
-```bash
-python3 scripts/install_skill.py --agent all --scope user --dry-run
+```text
+/plugin marketplace add https://github.com/modernbackend/personal-finance-os
+/plugin install personal-finance-cfo@modernbackend
 ```
 
-Install globally for all three configured targets:
+Update: `/plugin marketplace update modernbackend`
+
+Uninstall: `/plugin uninstall personal-finance-cfo@modernbackend`
+
+The native path installs the skill. If you choose it, stop there. Do not also run `scripts/install_skill.py` for Claude Code, or the skill will load twice.
+
+The plugin manifest declares `skills: ["./.agents/skills/"]`. The marketplace entry intentionally omits `skills` and `strict: false`, following the current strict marketplace rules. The generated `.claude/skills/` and `.github/skills/` folders are not declared plugin components.
+
+## OpenAI Codex — docs verified, runtime untested (2026-12-02)
+
+The repo includes `.codex-plugin/plugin.json` and `.agents/plugins/marketplace.json`. Add the Git-backed marketplace:
 
 ```bash
-python3 scripts/install_skill.py --agent all --scope user
+codex plugin marketplace add modernbackend/personal-finance-os
 ```
 
-Or install one target:
+Open `/plugins`, select marketplace `modernbackend`, and install Personal Finance CFO. The official CLI documents marketplace add/list/upgrade/remove; plugin selection and installation are through the plugin browser. The current guide does not document a standalone `codex plugin install <name>` command.
+
+Update: `codex plugin marketplace upgrade modernbackend`
+
+Remove: `codex plugin marketplace remove modernbackend`
+
+## Cursor — format documented, runtime untested (2026-12-02)
+
+The repo includes `.cursor-plugin/plugin.json`, `.cursor-plugin/marketplace.json` and a generated skill mirror at `.cursor-plugin/skills/`. In Cursor, use **Customize → Plugins → From GitHub Repository**, enter `https://github.com/modernbackend/personal-finance-os`, then install the plugin.
+
+For local testing, place or symlink the plugin root under `~/.cursor/plugins/local/personal-finance-cfo` and reload Cursor. Live installation from this repository has not been tested.
+
+## GitHub Copilot and other hosts
+
+Use the existing installer:
 
 ```bash
-python3 scripts/install_skill.py --agent claude --scope user
-python3 scripts/install_skill.py --agent codex --scope user
 python3 scripts/install_skill.py --agent copilot --scope user
 ```
 
-Install into the current project instead:
+For other Agent Skill-compatible hosts, copy the canonical skill directory to the host's documented discovery directory. No host is described as runtime-verified without a real test.
+
+## Versioning and validation
+
+`.agents/skills/personal-finance-cfo/SKILL.md` `metadata.version` is the single version source. Every plugin manifest version and versioned marketplace entry must match it. The standard-library validator checks JSON syntax, kebab-case/reserved names, component path safety/existence, marketplace/plugin identity and version parity.
+
+## Pre-release verification
+
+Run:
 
 ```bash
-python3 scripts/install_skill.py --agent all --scope project
+python3 scripts/validate_skill.py
+python3 scripts/validate_evals.py
+python3 -m pytest -q
+ruff check .
+python3 scripts/sync_skills.py --check
+claude plugin validate . --strict
 ```
 
-Preview without writing: append `--dry-run`. The installer does not overwrite an existing skill unless `--force` is supplied. Forced updates copy current source files while preserving unrelated extra files in the destination. Review local edits before updating.
+CI installs Claude Code CLI only for validation. Real `/plugin install` testing still requires a user-controlled Claude Code session. Codex and Cursor require manual host testing.
 
-## Discovery locations and verification
+## Existing manual installer
 
-| Agent target | Project location | User location | Verification status |
-|---|---|---|---|
-| Claude Code | `.claude/skills/` | `~/.claude/skills/` | Installer mapping and script tests present; host loading not verified |
-| OpenAI Codex | `.agents/skills/` | `~/.agents/skills/` | Installer mapping and script tests present; host loading not verified |
-| GitHub Copilot | `.github/skills/` | `~/.copilot/skills/` | Installer mapping and script tests present; host loading not verified |
-
-Vendor documentation can change. Confirm current support, required settings, and discovery rules for the exact product/version before relying on deployment:
-- [VS Code Agent Skills reference](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference)
-- [Codex skills](https://developers.openai.com/codex/skills/)
-- [Claude Code skills](https://docs.anthropic.com/en/docs/claude-code/skills)
-
-## ZIP package
-
-Build a standalone skill archive (the CFO skill and repository license, not the finance engine or a user database):
+The native plugin path is additive. The existing installer remains available:
 
 ```bash
-python3 scripts/package_skill.py --version 0.1.0
+python3 scripts/install_skill.py --agent all --scope user --dry-run
+python3 scripts/install_skill.py --agent all --scope user
 ```
 
-This writes a ZIP and SHA-256 checksum to `dist/`. The packaging script is present and covered by repository workflow checks where configured; an external marketplace publication or vendor upload is not implied by building the archive.
+Do not use both native and manual installation for the same host unless separate copies are intentional.
 
-## Automated release workflow
+## Privacy
 
-GitHub Actions publishes the skill archive when a tag matching `skill-v*` is pushed, for example:
-
-```bash
-git tag skill-v0.1.0
-git push origin skill-v0.1.0
-```
-
-The workflow definition is present in `.github/workflows/skill-release.yml`. A release is **not verified/published** until the tag-triggered workflow has actually run successfully and the resulting release assets have been checked. Review the tag and release contents before publishing.
-
-## What the skill package does not contain
-
-The package contains CFO workflows, classification, reconciliation, reporting definitions, and safety constraints. It does not install or run the Python finance engine, create a database, connect to banks, or grant filesystem/database permissions. Those integrations are separate and must be explicitly configured. Keep agent access read-only by default.
-
-## Claude.ai web app
-
-Claude.ai skill upload is distinct from Claude Code's local skill directory. If the Skills feature is available to your account, build the ZIP and upload it through Claude's Skills settings. Account availability and successful activation are not verified by this repository.
+Use synthetic data for repository tests. Never commit real statements, transaction exports, databases, account identifiers, credentials or private reports.

@@ -4,7 +4,7 @@ Local-first personal finance engine and AI CFO skill. The CFO now adds determini
 
 ## Project status
 
-The canonical Agent Skill source is `.agents/skills/personal-finance-cfo/`. Generated copies live in `.claude/skills/` and `.github/skills/`. Skill version: **0.3.1**.
+The canonical Agent Skill source is `.agents/skills/personal-finance-cfo/`. Generated copies live in `.claude/skills/` and `.github/skills/`. Skill version: **0.3.2**.
 
 The optimisation layer includes exact-Decimal JSON scripts for conservative recurring-charge detection, posted fees, continuous monthly category trends, shared-budget debt strategy estimates, goal funding and scheduled cash forecasting; a screened local profile workflow; an optimisation report template; and runnable synthetic behavioural eval fixtures. No runtime dependencies are added.
 
@@ -39,6 +39,51 @@ The recurring candidate is **low confidence** (three observations are required f
 3. Use the generated discovery skill at `.claude/skills/personal-finance-cfo/`.
 4. Ask it to review a synthetic statement or run a bundled script. Script inputs are JSON with quoted decimal money strings.
 5. Review the complete profile preview; pass `--approve` only after explicit approval.
+
+## Native plugin installation
+
+### Claude Code (recommended)
+
+```text
+/plugin marketplace add https://github.com/modernbackend/personal-finance-os
+/plugin install personal-finance-cfo@modernbackend
+```
+
+The native path installs the skill. If you choose it, stop there. Do not also run `scripts/install_skill.py` for Claude Code, or the skill will load twice.
+
+Update: `/plugin marketplace update modernbackend`
+
+Uninstall: `/plugin uninstall personal-finance-cfo@modernbackend`
+
+### OpenAI Codex
+
+Add the Git-backed marketplace:
+
+```bash
+codex plugin marketplace add modernbackend/personal-finance-os
+```
+
+Then open the plugin browser with `/plugins`, select marketplace `modernbackend`, and install **Personal Finance CFO**. The current Codex guide documents marketplace add/list/upgrade/remove commands; plugin selection and installation are performed through the plugin browser, not a separate `codex plugin install` command.
+
+Update: `codex plugin marketplace upgrade modernbackend`
+
+Remove marketplace: `codex plugin marketplace remove modernbackend`
+
+### Cursor
+
+In Cursor, open **Customize → Plugins → From GitHub Repository**, enter `https://github.com/modernbackend/personal-finance-os`, then install Personal Finance CFO from the repository plugin listing. For local development, place or symlink the repository plugin root into `~/.cursor/plugins/local/personal-finance-cfo`, then reload Cursor.
+
+The Cursor plugin format is documented; live installation from this repository has not been tested.
+
+### GitHub Copilot and other manual Agent Skill hosts
+
+Use the existing installer:
+
+```bash
+python3 scripts/install_skill.py --agent copilot --scope user
+```
+
+Do not run both native and manual installation for the same host.
 
 ## Development and verification
 

@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+### Added
+- Native Claude Code, Codex and Cursor plugin packaging with a canonical skill source and generated mirrors.
+- Standard-library plugin manifest validation and fixture-backed positive/negative tests.
+- Codex skill metadata and host-specific installation/update/removal guidance.
+
+### Changed
+- Personal Finance CFO skill metadata version is 0.3.2; plugin versions are validated against this single source.
+- Skill synchronization now generates the Cursor plugin mirror and includes `agents/openai.yaml` in all mirrors.
+- Claude Code strict plugin validation is added to CI; live host installation remains a manual verification step.
+
+
 ### Fixed
 - Rebuilt the eight optimisation behavioural cases as runnable, fixture-backed evals using the baseline schema; removed the duplicate secondary eval set.
 - Tightened recurring-charge detection with named interval, occurrence and amount-stability thresholds; irregular purchases no longer become annualised subscription candidates.
