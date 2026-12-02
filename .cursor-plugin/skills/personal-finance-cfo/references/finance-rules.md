@@ -36,7 +36,7 @@ Each recommended action states evidence/source and period, annual impact and its
 
 ## Script contracts
 
-Run scripts; do not calculate mentally. Each accepts JSON, emits JSON, sends errors to stderr with non-zero exit, and supports --help. Monetary inputs are quoted decimal strings; INR amounts allow at most two fractional digits.
+Run scripts; do not calculate mentally. Each accepts JSON, emits JSON, sends errors to stderr with non-zero exit, and supports --help. Monetary inputs are quoted decimal strings; retain supplied decimal precision and round only for display.
 
 - leak_finder.py: conservative recurring debit candidates with named interval, occurrence and amount-stability thresholds. Frequency-specific annualisation is estimated.
 - fee_leakage.py: posted bank charges, late fees, card interest, forex markup and ATM fees.
