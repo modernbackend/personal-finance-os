@@ -23,3 +23,7 @@ include = ["finance_engine*"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+
+[tool.ruff.lint]
+# CI enforces syntax/runtime hazards and undefined or unused names.
+select = ["E9", "F"]
