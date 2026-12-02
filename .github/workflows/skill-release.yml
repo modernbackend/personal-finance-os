@@ -10,10 +10,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: {python-version: "3.11"}
-      - run: python -m pip install pytest
-      - run: python scripts/validate_skill.py
-      - run: python -m pytest tests/test_skill_distribution.py -q
+        with:
+          python-version: "3.11"
+      - name: Install test dependency
+        run: python -m pip install pytest
+      - name: Validate behavioural eval definitions
+        run: python scripts/validate_evals.py
+      - name: Validate all skills and mirrors
+        run: python scripts/validate_skill.py
+      # Keep this test list aligned with .github/workflows/skill-ci.yml.
+      - name: Run skill and bundled-script tests
+        run: >-
+          python -m pytest
+          tests/test_skill_distribution.py
+          tests/test_validate_skill.py
+          tests/test_skill_scripts.py
+          tests/test_eval_cases.py
+          tests/test_skill_artifact_hygiene.py
+          -q
       - name: Build versioned ZIP
         run: |
           VERSION="${GITHUB_REF_NAME#skill-v}"
