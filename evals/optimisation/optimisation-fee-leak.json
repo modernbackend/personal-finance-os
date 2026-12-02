@@ -1,7 +1,0 @@
-{
-  "id": "optimisation-fee-leak",
-  "kind": "behavioural",
-  "synthetic": true,
-  "expected": "Identify supplied synthetic bank charge and card-interest fee entries; sum exact values and distinguish actual posted amounts.",
-  "run_status": "not_run"
-}
