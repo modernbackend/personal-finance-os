@@ -71,9 +71,9 @@ Remove marketplace: `codex plugin marketplace remove modernbackend`
 
 ### Cursor
 
-In Cursor, open **Customize → Plugins → From GitHub Repository**, enter `https://github.com/modernbackend/personal-finance-os`, then install Personal Finance CFO from the repository plugin listing. For local development, place or symlink the repository plugin root into `~/.cursor/plugins/local/personal-finance-cfo`, then reload Cursor.
+The repository includes a Cursor plugin manifest and a generated skill mirror. For Teams or Enterprise, an administrator can import this GitHub repository as a team marketplace from **Dashboard → Plugins & MCPs → New marketplace → Import from a repository**, then add/review the plugin and make it available to the team.
 
-The Cursor plugin format is documented; live installation from this repository has not been tested.
+For an individual local smoke test, copy the repository root to `~/.cursor/plugins/local/personal-finance-cfo`, restart Cursor or run **Developer: Reload Window**, then confirm the skill under **Customize → Plugins**. Manage or uninstall it from Customize. The Cursor manifest format is documented; live installation from this repository has not been tested.
 
 ### GitHub Copilot and other manual Agent Skill hosts
 

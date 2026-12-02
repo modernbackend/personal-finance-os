@@ -26,7 +26,7 @@ def _write_fixture(root: Path, *, invalid: bool = False) -> None:
         (root / directory / "plugin.json").write_text(json.dumps(payload), encoding="utf-8")
     marketplaces = {
         ".claude-plugin/marketplace.json": {"name":"modernbackend","plugins":[{"name":"personal-finance-cfo","source":"./","version":"0.3.2"}]},
-        ".agents/plugins/marketplace.json": {"name":"modernbackend","plugins":[{"name":"personal-finance-cfo","source":{"source":"url","url":"https://github.com/modernbackend/personal-finance-os"}}]},
+        ".agents/plugins/marketplace.json": {"name":"modernbackend","plugins":[{"name":"personal-finance-cfo","source":{"source":"url","url":"https://github.com/modernbackend/personal-finance-os.git"}}]},
         ".cursor-plugin/marketplace.json": {"name":"modernbackend","plugins":[{"name":"personal-finance-cfo","source":"./","version":"0.3.2"}]},
     }
     for path, payload in marketplaces.items():

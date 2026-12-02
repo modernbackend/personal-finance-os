@@ -47,9 +47,11 @@ Remove: `codex plugin marketplace remove modernbackend`
 
 ## Cursor — format documented, runtime untested (2026-12-02)
 
-The repo includes `.cursor-plugin/plugin.json`, `.cursor-plugin/marketplace.json` and a generated skill mirror at `.cursor-plugin/skills/`. In Cursor, use **Customize → Plugins → From GitHub Repository**, enter `https://github.com/modernbackend/personal-finance-os`, then install the plugin.
+The repo includes `.cursor-plugin/plugin.json`, `.cursor-plugin/marketplace.json` and a generated skill mirror at `.cursor-plugin/skills/`. Cursor supports the plugin manifest and generated skill directory.
 
-For local testing, copy the plugin root to `~/.cursor/plugins/local/personal-finance-cfo` and reload Cursor. Live installation from this repository has not been tested.
+For Teams or Enterprise, an administrator can import the GitHub repository as a team marketplace from **Dashboard → Plugins & MCPs → New marketplace → Import from a repository**, then add/review the plugin and make it available to the team.
+
+For an individual local smoke test, copy the repository root to `~/.cursor/plugins/local/personal-finance-cfo`, restart Cursor or run **Developer: Reload Window**, then confirm the skill under **Customize → Plugins**. Manage or uninstall it from Customize. Do not symlink a repository from elsewhere: Cursor only loads local-plugin symlinks whose resolved target remains inside the local plugins directory.
 
 ## GitHub Copilot and other hosts
 

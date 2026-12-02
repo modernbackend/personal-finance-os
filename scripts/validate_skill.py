@@ -286,7 +286,7 @@ def validate_plugin_manifests(root: Path, errors: list[str]) -> None:
             elif not (
                 isinstance(source, dict)
                 and source.get("source") == "url"
-                and source.get("url") == "https://github.com/modernbackend/personal-finance-os"
+                and source.get("url") == "https://github.com/modernbackend/personal-finance-os.git"
             ):
                 errors.append(f"{label}: Codex source must be the documented Git URL source")
         if names and plugin_name not in names:

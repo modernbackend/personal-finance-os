@@ -8,7 +8,7 @@
       "name": "personal-finance-cfo",
       "source": {
         "source": "url",
-        "url": "https://github.com/modernbackend/personal-finance-os"
+        "url": "https://github.com/modernbackend/personal-finance-os.git"
       },
       "policy": {
         "installation": "AVAILABLE",
