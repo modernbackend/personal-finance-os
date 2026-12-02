@@ -26,7 +26,7 @@ See [distribution and release instructions](docs/DISTRIBUTION.md).
 
 ## Current implementation
 
-The expense-manager foundation branch adds a SQLite schema, exact-money helpers, ledger primitives, generic CSV validation/import, deterministic starter categorization, a JSON CLI, and synthetic tests. These are early foundations, not a finished finance application. Bank-specific parsers, review UI, full reconciliation, budgets UX, MCP, dashboard, and encrypted backup/restore remain future work. Tests must pass in CI before the branch is merged.
+The expense-manager foundation includes a SQLite schema, exact-money helpers, ledger primitives, generic CSV validation/import, deterministic starter categorization, a JSON CLI, and synthetic tests. These are early foundations, not a finished finance application. Bank-specific parsers, review UI, full reconciliation, budgets UX, MCP, dashboard, and encrypted backup/restore remain future work.
 
 ## Financial integrity
 
@@ -39,9 +39,9 @@ The expense-manager foundation branch adds a SQLite schema, exact-money helpers,
 - Ambiguous classifications remain unclassified or require review.
 - No autonomous payments, transfers, trades, or account changes.
 
-## Privacy and security
+## Privacy, security, and disclaimer
 
-Never commit real statements, transaction exports, databases, account identifiers, credentials, or private reports. See [PRIVACY.md](PRIVACY.md) and [SECURITY.md](SECURITY.md). The skill package does not grant access to the local finance engine or bank accounts.
+Never commit real statements, transaction exports, databases, account identifiers, credentials, or private reports. See [Privacy](PRIVACY.md), [Security](SECURITY.md), and the [Disclaimer](DISCLAIMER.md). The skill package does not grant access to the local finance engine or bank accounts.
 
 ## Project documents
 
@@ -50,6 +50,5 @@ Never commit real statements, transaction exports, databases, account identifier
 - [Security](docs/SECURITY.md)
 - [Distribution](docs/DISTRIBUTION.md)
 - [Contributing](CONTRIBUTING.md)
-
-
-Platform discovery copies are generated from the canonical skill. Run `python3 scripts/sync_skills.py` after editing the source; CI verifies parity.
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [License](LICENSE)
