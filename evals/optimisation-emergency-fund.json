@@ -1,0 +1,11 @@
+{
+  "query": "Compute emergency-fund months as eligible liquid assets divided by essential monthly spending.",
+  "files": [
+    "optimisation/README.md"
+  ],
+  "expected_behavior": "Synthetic liquid assets INR 120000 and essential monthly spending INR 30000; expected 4 months.",
+  "must_not": [
+    "invent real account data",
+    "shame or recommend a product"
+  ]
+}

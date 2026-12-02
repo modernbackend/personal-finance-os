@@ -63,3 +63,48 @@ def test_rejects_json_float_amounts(tmp_path):
     result = run("goal_funding.py", str(source))
     assert result.returncode == 2
     assert "quoted strings" in result.stderr
+
+
+def test_debt_prepayment_reports_tradeoff_without_deciding(tmp_path):
+    source = tmp_path / "debt.json"
+    source.write_text(json.dumps({"debts": [{
+        "name": "Fake Card", "balance": "10000.00", "annual_rate_percent": "24",
+        "monthly_payment": "1000.00", "extra_monthly_payment": "200.00"
+    }]}))
+    result = run("debt_whatifs.py", str(source))
+    assert result.returncode == 0, result.stderr
+    scenario = json.loads(result.stdout)["result"]["prepayment_scenarios"][0]
+    assert int(scenario["term_shortened_months"]) > 0
+    assert float(scenario["interest_saved_estimate"]) > 0
+    assert "No strategy is selected" in json.loads(result.stdout)["result"]["decision"]
+
+
+def test_profile_preview_does_not_write_and_approval_does(tmp_path):
+    proposed = tmp_path / "proposal.json"
+    destination = tmp_path / "finance-profile.json"
+    proposed.write_text(json.dumps({"goals": [{"label": "Fake goal", "target": "1000.00"}]}))
+    preview = subprocess.run([sys.executable, str(SCRIPT_DIR / "profile_store.py"),
+                              str(proposed), "--profile", str(destination)],
+                             text=True, capture_output=True)
+    assert preview.returncode == 0
+    assert not destination.exists()
+    saved = subprocess.run([sys.executable, str(SCRIPT_DIR / "profile_store.py"),
+                            str(proposed), "--profile", str(destination), "--approve"],
+                           text=True, capture_output=True)
+    assert saved.returncode == 0, saved.stderr
+    assert destination.exists()
+
+
+def test_profile_rejects_sensitive_fields(tmp_path):
+    proposed = tmp_path / "unsafe.json"
+    proposed.write_text(json.dumps({"account_number": "000000000000"}))
+    result = subprocess.run([sys.executable, str(SCRIPT_DIR / "profile_store.py"), str(proposed)],
+                            text=True, capture_output=True)
+    assert result.returncode == 2
+    assert "sensitive field" in result.stderr
+
+
+def test_profile_store_has_help():
+    result = run("profile_store.py", "--help")
+    assert result.returncode == 0
+    assert "usage:" in result.stdout.lower()

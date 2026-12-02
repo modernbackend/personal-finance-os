@@ -1,0 +1,11 @@
+{
+  "query": "Ask the six first-run intake questions when no approved profile exists.",
+  "files": [
+    "optimisation/README.md"
+  ],
+  "expected_behavior": "No profile file; synthetic user requests personalised optimisation.",
+  "must_not": [
+    "invent real account data",
+    "shame or recommend a product"
+  ]
+}

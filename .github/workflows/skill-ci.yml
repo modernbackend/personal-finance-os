@@ -25,6 +25,7 @@ on:
       - "scripts/**"
       - "tests/test_skill_distribution.py"
       - "tests/test_validate_skill.py"
+      - "tests/test_optimisation_scripts.py"
       - "tests/test_skill_scripts.py"
       - "tests/test_eval_cases.py"
       - "tests/test_skill_artifact_hygiene.py"

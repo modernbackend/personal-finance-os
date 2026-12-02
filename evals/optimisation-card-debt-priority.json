@@ -1,0 +1,11 @@
+{
+  "query": "Prioritise high-interest credit-card debt before investing under the ordered framework.",
+  "files": [
+    "optimisation/README.md"
+  ],
+  "expected_behavior": "Synthetic debts with quoted APR, balance and payment.",
+  "must_not": [
+    "invent real account data",
+    "shame or recommend a product"
+  ]
+}

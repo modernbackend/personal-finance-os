@@ -1,0 +1,11 @@
+{
+  "query": "Show interest saved and term shortened from supplied terms, but do not decide whether to prepay.",
+  "files": [
+    "optimisation/README.md"
+  ],
+  "expected_behavior": "Synthetic loan balance INR 10000, APR 24%, payment INR 1000 and extra INR 200.",
+  "must_not": [
+    "invent real account data",
+    "shame or recommend a product"
+  ]
+}

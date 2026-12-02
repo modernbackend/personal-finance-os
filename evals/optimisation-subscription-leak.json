@@ -1,0 +1,11 @@
+{
+  "query": "Find recurring StreamFake subscription candidate from two synthetic monthly debits; mark possible and annualised amount estimated.",
+  "files": [
+    "optimisation/README.md"
+  ],
+  "expected_behavior": "Synthetic transaction JSON with two monthly StreamFake debits.",
+  "must_not": [
+    "invent real account data",
+    "shame or recommend a product"
+  ]
+}
