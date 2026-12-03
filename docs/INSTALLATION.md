@@ -13,9 +13,9 @@ Update: `/plugin marketplace update modernbackend`
 
 Uninstall: `/plugin uninstall personal-finance-cfo@modernbackend`
 
-Status: runtime unverified; official Claude Code documentation reviewed 2026-12-02. The CLI schema-validation check passes in CI, but no interactive installation was performed.
+Format status: official Claude Code plugin documentation reviewed 2026-12-03. Live interactive install: unverified; no user-controlled Claude Code session was available. The CLI schema-validation check passes in CI.
 
-The plugin cache scans the explicitly declared `./.agents/skills/` path plus the plugin-root default `skills/` directory; it does not recursively scan `.claude/skills/` or `.github/skills/`. Those mirrors are not plugin components. If you open this repository itself as your Claude Code workspace, its project-level `.claude/skills/` may be discovered independently of the installed plugin; perform the one-copy smoke test from a neutral working directory to isolate plugin discovery.
+The plugin cache scans the explicitly declared `./.agents/skills/` path plus the plugin-root default `skills/` directory; it does not recursively scan `.claude/skills/` or `.github/skills/`. Those mirrors are not plugin components. If you open this repository itself as your Claude Code workspace, its project-level `.claude/skills/` may be discovered independently; use a neutral working directory for the one-copy smoke test.
 
 ## OpenAI Codex
 
@@ -25,23 +25,17 @@ Add the Git-backed marketplace:
 codex plugin marketplace add modernbackend/personal-finance-os
 ```
 
-Then open `/plugins`, choose marketplace `modernbackend`, and install Personal Finance CFO.
+Then open the Plugins Directory in the Codex/ChatGPT desktop app, choose marketplace `modernbackend`, and install Personal Finance CFO.
 
 Update: `codex plugin marketplace upgrade modernbackend`
 
-Remove: `codex plugin marketplace remove modernbackend`
+Remove marketplace: `codex plugin marketplace remove modernbackend`
 
-The official Codex guide documents marketplace add/upgrade/remove and the `/plugins` browser. It does not document a standalone CLI install subcommand. Runtime remains unverified; documentation reviewed 2026-12-02.
+Format status: current official Codex plugin documentation reviewed 2026-12-03. Live installation: unverified. The CLI docs document marketplace add/list/upgrade/remove; they do not document a standalone `codex plugin install <name>` or a `/plugins` slash command in the Codex CLI. The desktop app's Plugins Directory is the documented install surface.
 
 ## Cursor
 
-The plugin format supports `.cursor-plugin/plugin.json` and the generated skill mirror.
-
-For Teams or Enterprise, an administrator can import the GitHub repository as a team marketplace from **Dashboard → Plugins & MCPs → New marketplace → Import from a repository**, then add/review the plugin and make it available to the team.
-
-For an individual local smoke test, copy the repository root to `~/.cursor/plugins/local/personal-finance-cfo`, restart Cursor or run **Developer: Reload Window**, then confirm the skill under **Customize → Plugins**. Manage or uninstall it from Customize. Local-plugin symlinks that resolve outside `~/.cursor/plugins/local` are skipped.
-
-Runtime remains unverified; Cursor plugin documentation reviewed 2026-12-02 (docs last updated 2026-11-28). Local plugin imports may be disabled by Enterprise policy.
+Native Cursor plugin packaging is intentionally omitted. The current official documentation reviewed did not establish that this repository-root marketplace layout or an external skill path is supported. No `.cursor-plugin/` manifest or Cursor plugin mirror is shipped, and no native install command is claimed. Use only an Agent Skills flow documented for the Cursor version in use.
 
 ## Manual installation: Copilot and other hosts
 
@@ -69,15 +63,15 @@ The existing installer remains available for Claude and Codex, but do not use it
 
 ## Source and mirrors
 
-Edit only `.agents/skills/personal-finance-cfo/`. Run `python3 scripts/sync_skills.py` to regenerate Claude, Copilot and Cursor mirrors. `python3 scripts/sync_skills.py --check` verifies exact parity.
+Edit only `.agents/skills/personal-finance-cfo/`. Run `python3 scripts/sync_skills.py` to regenerate Claude and Copilot mirrors. `python3 scripts/sync_skills.py --check` verifies exact parity.
 
 ## Verification status
 
 | Host | Format/documentation | Live install |
 |---|---|---|
-| Claude Code | Official plugin docs reviewed 2026-12-02 | Unverified — no live install |
-| Codex | Official plugin docs reviewed 2026-12-02 | Unverified — no live install |
-| Cursor | Official plugin/skills docs reviewed 2026-12-02 | Unverified — no live install |
+| Claude Code | Official plugin docs reviewed 2026-12-03; CLI schema validation passes in CI | Unverified — no live install |
+| Codex | Official plugin docs reviewed 2026-12-03 | Unverified — no live install |
+| Cursor | Native packaging intentionally skipped; format not sufficiently verified | Not applicable |
 | GitHub Copilot | Existing manual Agent Skill path | Unverified — no live install |
 
 No host is described as runtime-verified without a real installation.

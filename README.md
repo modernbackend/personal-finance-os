@@ -4,7 +4,7 @@ Local-first personal finance engine and AI CFO skill. The CFO now adds determini
 
 ## Project status
 
-The canonical Agent Skill source is `.agents/skills/personal-finance-cfo/`. Generated copies live in `.claude/skills/`, `.github/skills/`, and `.cursor-plugin/skills/`. Skill version: **0.3.2**.
+The canonical Agent Skill source is `.agents/skills/personal-finance-cfo/`. Generated copies live in `.claude/skills/` and `.github/skills/`. Cursor native plugin packaging is not included. Skill version: **0.3.2**.
 
 The optimisation layer includes exact-Decimal JSON scripts for conservative recurring-charge detection, posted fees, continuous monthly category trends, shared-budget debt strategy estimates, goal funding and scheduled cash forecasting; a screened local profile workflow; an optimisation report template; and runnable synthetic behavioural eval fixtures. No runtime dependencies are added.
 
@@ -34,11 +34,7 @@ The recurring candidate is **low confidence** (three observations are required f
 
 ### Claude Code
 
-1. Clone the repository and open its root in Claude Code.
-2. Ensure Python 3.11+ is available.
-3. Use the generated discovery skill at `.claude/skills/personal-finance-cfo/`.
-4. Ask it to review a synthetic statement or run a bundled script. Script inputs are JSON with quoted decimal money strings.
-5. Review the complete profile preview; pass `--approve` only after explicit approval.
+Use the native plugin installation below. Do not also install the generated `.claude/skills/` copy or run the manual installer for Claude Code.
 
 ## Native plugin installation
 
@@ -71,9 +67,7 @@ Remove marketplace: `codex plugin marketplace remove modernbackend`
 
 ### Cursor
 
-The repository includes a Cursor plugin manifest and a generated skill mirror. For Teams or Enterprise, an administrator can import this GitHub repository as a team marketplace from **Dashboard → Plugins & MCPs → New marketplace → Import from a repository**, then add/review the plugin and make it available to the team.
-
-For an individual local smoke test, copy the repository root to `~/.cursor/plugins/local/personal-finance-cfo`, restart Cursor or run **Developer: Reload Window**, then confirm the skill under **Customize → Plugins**. Manage or uninstall it from Customize. Cursor's plugin manifest format is documented; runtime installation from this repository remains unverified.
+Native Cursor marketplace packaging is intentionally omitted. The current official documentation reviewed for this release did not establish that this repository-root marketplace layout or an external skill path is supported. Do not treat the previous `.cursor-plugin/` manifest as a verified install path. Use Cursor's own documented Agent Skills import/discovery flow if available in your version; this repository does not claim a native Cursor install.
 
 ### GitHub Copilot and other manual Agent Skill hosts
 
