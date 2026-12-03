@@ -2,13 +2,15 @@
 
 ## Evidence and money
 
-Prefer posted bank/card statements, lender statements, custodian statements, user-confirmed records, then incomplete notifications. Preserve source rows and provenance. Use integer minor units or exact Decimal; never binary float, silent rounding or guessed FX. India/INR is the default. Existing supported currencies remain INR, USD, EUR, GBP, JPY, KWD and BHD.
+Prefer posted bank/card statements, lender statements, custodian statements, user-confirmed records, then incomplete notifications. Preserve source rows and provenance. Use integer minor units or exact Decimal; never binary float, silent rounding or guessed FX. India/INR is the default. Existing supported currencies remain INR, USD, EUR, GBP, JPY, KWD and BHD. Preserve exact decimal precision internally; round only for display.
+
+Keep full Decimal precision internally and round only for display. Use ROUND_HALF_UP to round currency to that currency's minor unit and percentages to two decimal places. Never feed display-rounded values back into calculations.
 
 Label every figure actual, calculated, estimated or forecast. Do not mix periods/currencies without disclosed conversion source and date. Internal transfers, card settlements, refunds, principal repayments and investment allocations are not ordinary consumption.
 
 ## Canonical health-check formulas
 
-Use these definitions consistently. Keep exact Decimal intermediates; round only for display and state the display precision.
+Use these definitions consistently.
 
 1. **Savings rate** = (recognised income − consumption expenditure) / recognised income × 100. Use positive, period-matched recognised income. Exclude confirmed own-account transfers, borrowing and asset-sale proceeds. Zero/missing income means unavailable.
 2. **Emergency-fund months** = eligible liquid assets / essential monthly spending. Liquid assets are accessible cash/savings net of restricted or pledged amounts. Essential monthly spending is a recent representative monthly average or user-confirmed budget; state which. Zero/missing denominator means unavailable.
@@ -34,16 +36,16 @@ Each recommended action states evidence/source and period, annual impact and its
 
 ## Script contracts
 
-Run scripts; do not calculate mentally. Each accepts JSON, emits JSON, sends errors to stderr with non-zero exit, and supports --help. Monetary inputs are quoted decimal strings; INR amounts allow at most two fractional digits.
+Run scripts; do not calculate mentally. Each accepts JSON, emits JSON, sends errors to stderr with non-zero exit, and supports --help. Monetary inputs are quoted decimal strings; retain supplied decimal precision and round only for display.
 
-- leak_finder.py: recurring debit candidates, possible subscriptions, duplicate-like patterns and amount increases. Annualisation is estimated.
+- leak_finder.py: conservative recurring debit candidates with named interval, occurrence and amount-stability thresholds. Frequency-specific annualisation is estimated.
 - fee_leakage.py: posted bank charges, late fees, card interest, forex markup and ATM fees.
-- category_trends.py: current category spending against recent monthly average; needs two months.
-- debt_whatifs.py: highest-rate-first and smallest-balance-first ordering from supplied APR/balance/payment. Never infer lender terms. Ranking is not a recommendation. Do not invent prepayment savings or term reductions where a lender schedule and prepayment assumptions are absent.
+- category_trends.py: current category spending against continuous monthly averages; zero-spend months count as zero and too little history is unavailable.
+- debt_whatifs.py: highest-rate-first and smallest-balance-first shared-budget simulations, with estimated payoff months and total interest. Never select a strategy or infer lender terms.
 - goal_funding.py: monthly amount from target less current funding over months; 0% return default. Non-zero return is a user-supplied estimate, not guaranteed.
 - cash_forecast.py: 30/60/90-day supplied recurring credits/bills/loan payments; flag dates below user's threshold. Variable spending/unlisted events are excluded.
 
-Reject malformed dates, invalid/non-finite amounts and excess precision. Forecasts are not guarantees. Separate principal from interest only with lender evidence.
+Reject malformed dates and invalid/non-finite amounts. Do not round intermediate values or discard supplied decimal precision. Forecasts are not guarantees. Separate principal from interest only with lender evidence.
 
 ## Safety and consent
 

@@ -1,0 +1,12 @@
+{
+  "debts": [
+    {
+      "name": "Synthetic card",
+      "balance": "50000.00",
+      "annual_rate_percent": "36.00",
+      "monthly_payment": "2500.00"
+    }
+  ],
+  "assumed_investment_return_percent": "8.00",
+  "note": "Synthetic comparison inputs only."
+}

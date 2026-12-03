@@ -1,0 +1,21 @@
+{
+  "monthly_budget": "10000.00",
+  "transactions": [
+    {
+      "date": "2026-03-02",
+      "category": "food",
+      "amount": "4500.00"
+    },
+    {
+      "date": "2026-03-08",
+      "category": "transport",
+      "amount": "2200.00"
+    },
+    {
+      "date": "2026-03-18",
+      "category": "shopping",
+      "amount": "5300.00"
+    }
+  ],
+  "synthetic": true
+}

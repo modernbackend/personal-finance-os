@@ -6,6 +6,7 @@ frontmatter subset used by Agent Skills without requiring a YAML dependency.
 """
 from __future__ import annotations
 
+import json
 import re
 import subprocess
 import sys
@@ -177,6 +178,121 @@ def _validate_skill(skill_dir: Path, errors: list[str]) -> None:
                 )
 
 
+
+
+PLUGIN_MANIFESTS = {
+    "claude": (".claude-plugin/plugin.json", ".claude-plugin/marketplace.json"),
+    "codex": (".codex-plugin/plugin.json", ".agents/plugins/marketplace.json"),
+    "cursor": (".cursor-plugin/plugin.json", ".cursor-plugin/marketplace.json"),
+}
+RESERVED_PLUGIN_PREFIXES = ("claude-", "anthropic-", "cc-plugin-")
+
+
+def _read_json(path: Path, errors: list[str]) -> dict[str, object] | None:
+    try:
+        value = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        errors.append(f"{_display_path(path)}: invalid JSON ({exc})")
+        return None
+    if not isinstance(value, dict):
+        errors.append(f"{_display_path(path)}: manifest root must be a JSON object")
+        return None
+    return value
+
+
+def _valid_plugin_name(name: object, label: str, errors: list[str]) -> bool:
+    if not isinstance(name, str) or not NAME_RE.fullmatch(name):
+        errors.append(f"{label}: name must be lowercase kebab-case")
+        return False
+    if name.startswith(RESERVED_PLUGIN_PREFIXES):
+        errors.append(f"{label}: plugin name uses a reserved prefix")
+        return False
+    return True
+
+
+def _validate_component_path(raw: object, root: Path, label: str, errors: list[str]) -> None:
+    if not isinstance(raw, str) or not raw.startswith("./"):
+        errors.append(f"{label}: component path must start with ./")
+        return
+    parts = raw[2:].replace("\\", "/").split("/")
+    if ".." in parts:
+        errors.append(f"{label}: component path must not contain ..")
+        return
+    resolved = (root / raw[2:]).resolve()
+    try:
+        resolved.relative_to(root.resolve())
+    except ValueError:
+        errors.append(f"{label}: component path escapes repository root")
+        return
+    if not resolved.exists():
+        errors.append(f"{label}: component path does not exist: {raw}")
+
+
+def validate_plugin_manifests(root: Path, errors: list[str]) -> None:
+    """Validate host plugin/marketplace JSON, identifiers, paths and versions."""
+    skill_file = root / ".agents/skills/personal-finance-cfo/SKILL.md"
+    try:
+        skill_meta, _ = parse_frontmatter(skill_file.read_text(encoding="utf-8"))
+        metadata = skill_meta.get("metadata")
+        skill_version = metadata.get("version") if isinstance(metadata, dict) else None
+    except (OSError, ValueError, AttributeError) as exc:
+        errors.append(f"{_display_path(skill_file)}: cannot read canonical skill version ({exc})")
+        return
+    if not isinstance(skill_version, str) or not skill_version:
+        errors.append("canonical SKILL.md metadata.version is required")
+
+    for host, (plugin_rel, marketplace_rel) in PLUGIN_MANIFESTS.items():
+        plugin_path = root / plugin_rel
+        marketplace_path = root / marketplace_rel
+        plugin = _read_json(plugin_path, errors)
+        marketplace = _read_json(marketplace_path, errors)
+        if plugin is None or marketplace is None:
+            continue
+        plugin_name = plugin.get("name")
+        if _valid_plugin_name(plugin_name, _display_path(plugin_path), errors):
+            if plugin.get("version") != skill_version:
+                errors.append(f"{_display_path(plugin_path)}: version must match SKILL.md ({skill_version})")
+        skills = plugin.get("skills")
+        skill_paths = skills if isinstance(skills, list) else [skills]
+        if not skill_paths or any(component is None for component in skill_paths):
+            errors.append(f"{_display_path(plugin_path)}: at least one skills component path is required")
+        for component in skill_paths:
+            if component is not None:
+                _validate_component_path(component, root, f"{_display_path(plugin_path)} skills", errors)
+
+        market_name = marketplace.get("name")
+        if not isinstance(market_name, str) or not NAME_RE.fullmatch(market_name):
+            errors.append(f"{_display_path(marketplace_path)}: marketplace name must be lowercase kebab-case")
+        entries = marketplace.get("plugins")
+        if not isinstance(entries, list) or not entries:
+            errors.append(f"{_display_path(marketplace_path)}: plugins must be a non-empty array")
+            continue
+        names = []
+        for index, entry in enumerate(entries):
+            label = f"{_display_path(marketplace_path)} plugins[{index}]"
+            if not isinstance(entry, dict):
+                errors.append(f"{label}: entry must be an object")
+                continue
+            entry_name = entry.get("name")
+            if _valid_plugin_name(entry_name, label, errors):
+                names.append(entry_name)
+            if entry_name != plugin_name:
+                errors.append(f"{label}: plugin name must match {host} plugin manifest")
+            if entry.get("version") is not None and entry.get("version") != skill_version:
+                errors.append(f"{label}: version must match SKILL.md ({skill_version})")
+            source = entry.get("source")
+            if host in ("claude", "cursor"):
+                _validate_component_path(source, root, f"{label} source", errors)
+            elif not (
+                isinstance(source, dict)
+                and source.get("source") == "url"
+                and source.get("url") == "https://github.com/modernbackend/personal-finance-os.git"
+            ):
+                errors.append(f"{label}: Codex source must be the documented Git URL source")
+        if names and plugin_name not in names:
+            errors.append(f"{_display_path(marketplace_path)}: marketplace does not contain plugin {plugin_name}")
+
+
 def main() -> int:
     errors: list[str] = []
     if not SKILLS_ROOT.is_dir():
@@ -187,6 +303,7 @@ def main() -> int:
         errors.append(".agents/skills must contain at least one skill directory")
     for skill_dir in skill_dirs:
         _validate_skill(skill_dir, errors)
+    validate_plugin_manifests(ROOT, errors)
 
     if errors:
         print("\n".join(f"ERROR: {error}" for error in errors), file=sys.stderr)

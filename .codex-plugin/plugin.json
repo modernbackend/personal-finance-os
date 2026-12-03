@@ -1,0 +1,37 @@
+{
+  "version": "0.3.2",
+  "description": "Personal Finance CFO skill for auditing statements, analysing spending, finding recurring charges and improving financial decisions.",
+  "author": {
+    "name": "Modern Backend"
+  },
+  "homepage": "https://github.com/modernbackend/personal-finance-os",
+  "repository": "https://github.com/modernbackend/personal-finance-os",
+  "license": "Apache-2.0",
+  "keywords": [
+    "personal-finance",
+    "budgeting",
+    "financial-audit",
+    "cash-flow",
+    "debt",
+    "spending-analysis"
+  ],
+  "name": "personal-finance-cfo",
+  "skills": "./.agents/skills/",
+  "interface": {
+    "displayName": "Personal Finance CFO",
+    "shortDescription": "Audit personal finances and improve financial decisions.",
+    "longDescription": "Analyse financial statements, categorise spending, identify recurring charges and fee leaks, review cash flow, and compare debt repayment with emergency-fund priorities.",
+    "developerName": "Modern Backend",
+    "category": "Finance",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/modernbackend/personal-finance-os",
+    "defaultPrompt": [
+      "Use Personal Finance CFO to audit this month's statement.",
+      "Use Personal Finance CFO to find recurring charges and fee leaks.",
+      "Use Personal Finance CFO to compare paying off my card vs building an emergency fund."
+    ]
+  }
+}

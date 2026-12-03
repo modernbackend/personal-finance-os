@@ -1,64 +1,87 @@
 # Installing Personal Finance CFO
 
-## Requirements
+## Claude Code (recommended)
 
-- Python 3.11 or newer.
-- A local clone or downloaded copy of this repository.
-- Access to the target assistant/editor's configured skill discovery mechanism.
+```text
+/plugin marketplace add https://github.com/modernbackend/personal-finance-os
+/plugin install personal-finance-cfo@modernbackend
+```
 
-The installer uses the Python standard library; it does not install the finance engine or connect to any account.
+The native path installs the skill. If you choose it, stop there. Do not also run `scripts/install_skill.py` for Claude Code, or the skill will load twice.
 
-## Preview first
+Update: `/plugin marketplace update modernbackend`
 
-Preview the destinations for all configured agents without writing files:
+Uninstall: `/plugin uninstall personal-finance-cfo@modernbackend`
+
+Status: runtime unverified; official Claude Code documentation reviewed 2026-12-02. The CLI schema-validation check passes in CI, but no interactive installation was performed.
+
+The plugin cache scans the explicitly declared `./.agents/skills/` path plus the plugin-root default `skills/` directory; it does not recursively scan `.claude/skills/` or `.github/skills/`. Those mirrors are not plugin components. If you open this repository itself as your Claude Code workspace, its project-level `.claude/skills/` may be discovered independently of the installed plugin; perform the one-copy smoke test from a neutral working directory to isolate plugin discovery.
+
+## OpenAI Codex
+
+Add the Git-backed marketplace:
+
+```bash
+codex plugin marketplace add modernbackend/personal-finance-os
+```
+
+Then open `/plugins`, choose marketplace `modernbackend`, and install Personal Finance CFO.
+
+Update: `codex plugin marketplace upgrade modernbackend`
+
+Remove: `codex plugin marketplace remove modernbackend`
+
+The official Codex guide documents marketplace add/upgrade/remove and the `/plugins` browser. It does not document a standalone CLI install subcommand. Runtime remains unverified; documentation reviewed 2026-12-02.
+
+## Cursor
+
+The plugin format supports `.cursor-plugin/plugin.json` and the generated skill mirror.
+
+For Teams or Enterprise, an administrator can import the GitHub repository as a team marketplace from **Dashboard → Plugins & MCPs → New marketplace → Import from a repository**, then add/review the plugin and make it available to the team.
+
+For an individual local smoke test, copy the repository root to `~/.cursor/plugins/local/personal-finance-cfo`, restart Cursor or run **Developer: Reload Window**, then confirm the skill under **Customize → Plugins**. Manage or uninstall it from Customize. Local-plugin symlinks that resolve outside `~/.cursor/plugins/local` are skipped.
+
+Runtime remains unverified; Cursor plugin documentation reviewed 2026-12-02 (docs last updated 2026-11-28). Local plugin imports may be disabled by Enterprise policy.
+
+## Manual installation: Copilot and other hosts
+
+Requires Python 3.11+ and a local clone/download of this repository.
+
+Preview:
 
 ```bash
 python3 scripts/install_skill.py --agent all --scope user --dry-run
 ```
 
-Install globally for the current operating-system user:
+Install all configured targets:
 
 ```bash
 python3 scripts/install_skill.py --agent all --scope user
 ```
 
-Or install into the current project:
+Install one target:
 
 ```bash
-python3 scripts/install_skill.py --agent all --scope project
+python3 scripts/install_skill.py --agent copilot --scope user
 ```
 
-Choose one target with `--agent claude`, `--agent codex`, or `--agent copilot`. Use `--project-dir PATH` with project scope to select a different project directory.
+The existing installer remains available for Claude and Codex, but do not use it for a host where you have installed the native plugin unless you intentionally want a second copy. The installer does not overwrite an existing skill unless `--force` is supplied.
 
-The installer does not overwrite an existing skill folder unless `--force` is supplied. Forced updates copy source files into the destination and preserve unrelated extra files. Review local modifications before forcing an update.
+## Source and mirrors
 
-## Configured discovery destinations
+Edit only `.agents/skills/personal-finance-cfo/`. Run `python3 scripts/sync_skills.py` to regenerate Claude, Copilot and Cursor mirrors. `python3 scripts/sync_skills.py --check` verifies exact parity.
 
-These are the destinations encoded in `scripts/install_skill.py`; their presence in the installer is **repository-verified**. Successful discovery by a specific vendor product/version/account is **not independently verified**.
+## Verification status
 
-| Agent target | Project scope | User scope |
+| Host | Format/documentation | Live install |
 |---|---|---|
-| Claude Code | `.claude/skills/personal-finance-cfo/` | `~/.claude/skills/personal-finance-cfo/` |
-| OpenAI Codex | `.agents/skills/personal-finance-cfo/` | `~/.agents/skills/personal-finance-cfo/` |
-| GitHub Copilot | `.github/skills/personal-finance-cfo/` | `~/.copilot/skills/personal-finance-cfo/` |
+| Claude Code | Official plugin docs reviewed 2026-12-02 | Unverified — no live install |
+| Codex | Official plugin docs reviewed 2026-12-02 | Unverified — no live install |
+| Cursor | Official plugin/skills docs reviewed 2026-12-02 | Unverified — no live install |
+| GitHub Copilot | Existing manual Agent Skill path | Unverified — no live install |
 
-The repository includes automated dry-run and no-overwrite tests for the installer. These tests verify the script's destination mapping and overwrite guard; they do not launch Claude Code, Codex, or Copilot to confirm that each host loads the skill.
+No host is described as runtime-verified without a real installation.
 
-Consult the current vendor documentation before rollout:
-- [VS Code Agent Skills reference](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference)
-- [Codex skills](https://developers.openai.com/codex/skills/)
-- [Claude Code skills](https://docs.anthropic.com/en/docs/claude-code/skills)
+## Safety
 
-Feature availability and discovery behaviour can vary by product, editor, version, and account settings. In particular, confirm Copilot Agent Skills support and enablement in the target VS Code environment.
-
-## Manual install
-
-Copy the complete `personal-finance-cfo` directory, including `SKILL.md`, `references/`, `scripts/`, and `assets/`, into the applicable discovery directory. Restart or refresh the assistant if its host requires it. This manual procedure is documented guidance; host-specific loading has not been tested by this repository's CI.
-
-## Claude.ai web app
-
-Claude.ai skill upload is separate from Claude Code's local directory. If Skills are available to your account, build the ZIP and upload it through Claude's Skills settings. Availability and successful upload/activation are account-dependent and **not verified** here.
-
-## What installation does not do
-
-The skill provides CFO instructions and reference material only. It does not install or run the Python finance engine, create a database, connect to a bank, or grant filesystem/database permissions. Keep financial data local and agent integration read-only by default. Never share passwords, PINs, OTPs, CVVs, or online-banking credentials.
+The skill does not connect to banks or perform financial transactions. Use synthetic data for tests. Never share passwords, PINs, OTPs, CVVs or banking credentials.

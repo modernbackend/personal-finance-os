@@ -19,7 +19,7 @@ def run_validator() -> subprocess.CompletedProcess[str]:
 def test_eval_cases_and_fixtures_are_valid():
     result = run_validator()
     assert result.returncode == 0, result.stdout + result.stderr
-    assert "7 eval cases" in result.stdout
+    assert "15 eval cases" in result.stdout
 
 
 def test_validator_rejects_missing_key_and_fixture(tmp_path: Path):

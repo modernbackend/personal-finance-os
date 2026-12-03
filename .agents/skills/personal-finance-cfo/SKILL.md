@@ -9,7 +9,7 @@ description: >
 license: Apache-2.0
 compatibility: Written for Indian banking (INR, UPI/NEFT/IMPS, EMI). Other currencies work only where explicitly supported. Bundled scripts need Python 3.11+.
 metadata:
-  version: "0.3.1"
+  version: "0.3.2"
   author: modernbackend
 ---
 

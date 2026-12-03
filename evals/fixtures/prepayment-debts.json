@@ -1,0 +1,17 @@
+{
+  "shared_extra_monthly_budget": "5000.00",
+  "debts": [
+    {
+      "name": "Synthetic card",
+      "balance": "45000.00",
+      "annual_rate_percent": "36.00",
+      "monthly_payment": "2500.00"
+    },
+    {
+      "name": "Synthetic personal loan",
+      "balance": "120000.00",
+      "annual_rate_percent": "14.00",
+      "monthly_payment": "6000.00"
+    }
+  ]
+}

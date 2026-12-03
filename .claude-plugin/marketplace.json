@@ -1,0 +1,32 @@
+{
+  "name": "modernbackend",
+  "owner": {
+    "name": "Modern Backend"
+  },
+  "metadata": {
+    "description": "Native agent plugins and skills from Modern Backend."
+  },
+  "plugins": [
+    {
+      "name": "personal-finance-cfo",
+      "source": "./",
+      "description": "Personal Finance CFO skill for auditing statements, analysing spending, finding recurring charges and improving financial decisions.",
+      "version": "0.3.2",
+      "author": {
+        "name": "Modern Backend"
+      },
+      "homepage": "https://github.com/modernbackend/personal-finance-os",
+      "repository": "https://github.com/modernbackend/personal-finance-os",
+      "license": "Apache-2.0",
+      "category": "finance",
+      "keywords": [
+        "personal-finance",
+        "budgeting",
+        "financial-audit",
+        "cash-flow",
+        "debt",
+        "spending-analysis"
+      ]
+    }
+  ]
+}
