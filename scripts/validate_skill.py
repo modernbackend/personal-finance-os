@@ -183,7 +183,6 @@ def _validate_skill(skill_dir: Path, errors: list[str]) -> None:
 PLUGIN_MANIFESTS = {
     "claude": (".claude-plugin/plugin.json", ".claude-plugin/marketplace.json"),
     "codex": (".codex-plugin/plugin.json", ".agents/plugins/marketplace.json"),
-    "cursor": (".cursor-plugin/plugin.json", ".cursor-plugin/marketplace.json"),
 }
 RESERVED_PLUGIN_PREFIXES = ("claude-", "anthropic-", "cc-plugin-")
 
@@ -240,6 +239,7 @@ def validate_plugin_manifests(root: Path, errors: list[str]) -> None:
         return
     if not isinstance(skill_version, str) or not skill_version:
         errors.append("canonical SKILL.md metadata.version is required")
+    skill_name = skill_meta.get("name")
 
     for host, (plugin_rel, marketplace_rel) in PLUGIN_MANIFESTS.items():
         plugin_path = root / plugin_rel
@@ -250,6 +250,8 @@ def validate_plugin_manifests(root: Path, errors: list[str]) -> None:
             continue
         plugin_name = plugin.get("name")
         if _valid_plugin_name(plugin_name, _display_path(plugin_path), errors):
+            if plugin_name != skill_name:
+                errors.append(f"{_display_path(plugin_path)}: name must match canonical skill name ({skill_name})")
             if plugin.get("version") != skill_version:
                 errors.append(f"{_display_path(plugin_path)}: version must match SKILL.md ({skill_version})")
         skills = plugin.get("skills")
@@ -281,7 +283,7 @@ def validate_plugin_manifests(root: Path, errors: list[str]) -> None:
             if entry.get("version") is not None and entry.get("version") != skill_version:
                 errors.append(f"{label}: version must match SKILL.md ({skill_version})")
             source = entry.get("source")
-            if host in ("claude", "cursor"):
+            if host == "claude":
                 _validate_component_path(source, root, f"{label} source", errors)
             elif not (
                 isinstance(source, dict)

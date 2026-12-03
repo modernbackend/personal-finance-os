@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Synchronize the canonical Agent Skill to host discovery and plugin paths."""
+"""Synchronize the canonical Agent Skill to supported host discovery paths."""
 import argparse
 import filecmp
 import shutil
@@ -10,7 +10,6 @@ SOURCE = ROOT / ".agents/skills/personal-finance-cfo"
 TARGETS = (
     ROOT / ".claude/skills/personal-finance-cfo",
     ROOT / ".github/skills/personal-finance-cfo",
-    ROOT / ".cursor-plugin/skills/personal-finance-cfo",
 )
 
 
